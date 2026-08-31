@@ -327,35 +327,42 @@ def _compress_image_bytes(data: bytes, max_size: int = 800, quality: int = 80) -
     return base64.b64encode(buf.getvalue()).decode()
 
 # ──────────────────────────────────────────────────────────────
-# Ollama analysis
+# Zen API analysis
 # ──────────────────────────────────────────────────────────────
-def _call_ollama(image_b64: str, prompt: str, max_tokens: int = 600) -> str | None:
-    """Call Ollama with an image and prompt, return raw text response."""
-    if not OLLAMA_URL:
-        print("[floor_plan] ERROR: No Ollama instance available")
+def _call_zen(image_b64: str, prompt: str, max_tokens: int = 600) -> str | None:
+    """Call OpenCode Zen API with an image and prompt, return raw text response."""
+    if not ZEN_URL:
+        print("[floor_plan] ERROR: No Zen endpoint available")
         return None
 
     payload = {
         "model": MODEL,
-        "prompt": prompt,
-        "images": [image_b64],
-        "stream": False,
-        "options": {"temperature": 0.1, "num_predict": max_tokens},
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt},
+                    {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image_b64}"}},
+                ],
+            }
+        ],
+        "max_tokens": max_tokens,
+        "temperature": 0.1,
     }
 
     t0 = time.time()
     try:
-        resp = httpx.post(f"{OLLAMA_URL}/api/generate", json=payload, timeout=180)
+        resp = httpx.post(f"{ZEN_URL}/v1/chat/completions", json=payload, timeout=180)
         resp.raise_for_status()
         elapsed = time.time() - t0
-        raw = resp.json().get("response", "").strip()
-        print(f"[floor_plan] Ollama responded in {elapsed:.0f}s, {len(raw)} chars")
+        raw = resp.json()["choices"][0]["message"]["content"].strip()
+        print(f"[floor_plan] Zen responded in {elapsed:.0f}s, {len(raw)} chars")
         return raw
     except httpx.TimeoutException:
-        print("[floor_plan] Ollama timed out (180s)")
+        print("[floor_plan] Zen timed out (180s)")
         return None
     except Exception as e:
-        print(f"[floor_plan] Ollama error: {e}")
+        print(f"[floor_plan] Zen error: {e}")
         return None
 
 
@@ -390,7 +397,7 @@ def analyze_single_unit(image_path: str, overall_facing: str = None) -> dict | N
                        If None, room positions are returned as-is.
     """
     image_b64 = _compress_image_file(image_path)
-    raw = _call_ollama(image_b64, SINGLE_UNIT_PROMPT, max_tokens=600)
+    raw = _call_zen(image_b64, SINGLE_UNIT_PROMPT, max_tokens=600)
     parsed = _parse_json(raw)
     if not parsed:
         return None
@@ -437,7 +444,7 @@ def analyze_multi_unit(image_bytes: bytes, estate_id: int = None, block: str = N
     from agents.building_layouts import validate_ai_analysis
 
     image_b64 = _compress_image_bytes(image_bytes)
-    raw = _call_ollama(image_b64, MULTI_UNIT_PROMPT, max_tokens=800)
+    raw = _call_zen(image_b64, MULTI_UNIT_PROMPT, max_tokens=800)
     parsed = _parse_json(raw)
 
     units = parsed if isinstance(parsed, list) else []
