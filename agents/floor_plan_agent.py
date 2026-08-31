@@ -6,8 +6,7 @@ Supports two sources:
   - 28Hse: Building-level floor plans (成層圖)
   - Centanet (中原): Colored unit-type floor plans with individual unit details
 
-Uses Ollama + LLaVA for vision analysis.
-Auto-detects Windows Ollama at 192.168.65.254:11434 (Docker Desktop gateway).
+Uses OpenCode Zen MiMo V2.5 for vision analysis.
 """
 
 import base64
@@ -59,41 +58,6 @@ def setup_playwright_env():
 MANIFEST_PATH = os.path.join(os.path.dirname(__file__), "manifest.json")
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 FLOOR_PLANS_DIR = os.path.join(DATA_DIR, "floor_plans")
-
-# ──────────────────────────────────────────────────────────────
-# Ollama auto-detection
-# ──────────────────────────────────────────────────────────────
-OLLAMA_CANDIDATES = [
-    "http://192.168.65.254:11434",  # Docker Desktop gateway → Windows host
-    "http://host.docker.internal:11434",
-    "http://127.0.0.1:11434",       # Native Linux / WSL
-]
-
-def find_ollama() -> str | None:
-    """Auto-detect a running Ollama instance."""
-    for url in OLLAMA_CANDIDATES:
-        try:
-            resp = httpx.get(f"{url}/api/tags", timeout=3)
-            if resp.status_code == 200:
-                models = [m["name"] for m in resp.json().get("models", [])]
-                print(f"[floor_plan] Found Ollama at {url} — models: {models}")
-                return url
-        except Exception:
-            continue
-    return None
-
-
-def start_ollama() -> str | None:
-    """Try to start Ollama locally if not found."""
-    print("[floor_plan] No running Ollama found, attempting to start...")
-    try:
-        subprocess.Popen(["ollama", "serve"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        time.sleep(5)
-        return find_ollama()
-    except FileNotFoundError:
-        print("[floor_plan] 'ollama' binary not found on PATH")
-        return None
-
 
 ZEN_URL = os.getenv("ZEN_URL", "https://opencode.ai/zen")
 MODEL = os.getenv("ZEN_MODEL", "mimo-v2.5-free")
@@ -304,7 +268,7 @@ CENTANET_LISTING_URLS = {
 # Image utilities
 # ──────────────────────────────────────────────────────────────
 def _compress_image_file(image_path: str, max_size: int = 600, quality: int = 75) -> str:
-    """Compress a local image file for Ollama, return base64."""
+    """Compress a local image file for Zen API, return base64."""
     from PIL import Image
     img = Image.open(image_path)
     img.thumbnail((max_size, max_size), Image.LANCZOS)
@@ -316,7 +280,7 @@ def _compress_image_file(image_path: str, max_size: int = 600, quality: int = 75
 
 
 def _compress_image_bytes(data: bytes, max_size: int = 800, quality: int = 80) -> str:
-    """Compress raw image bytes for Ollama, return base64."""
+    """Compress raw image bytes for Zen API, return base64."""
     from PIL import Image
     img = Image.open(io.BytesIO(data))
     img.thumbnail((max_size, max_size), Image.LANCZOS)
@@ -1072,14 +1036,7 @@ def run(estate_ids: list[int] | None = None, source: str = "28hse",
     print(f"Source: {source.upper()} | Force: {force} | Max per estate: {max_per_estate}")
     print("=" * 60)
 
-    # Auto-detect Ollama
-    global OLLAMA_URL
-    if not OLLAMA_URL:
-        OLLAMA_URL = find_ollama() or start_ollama()
-    if not OLLAMA_URL:
-        print("ERROR: Cannot find or start Ollama. Aborting.")
-        return {"analyzed": 0, "errors": 1, "skipped": 0}
-    print(f"Ollama: {OLLAMA_URL}")
+    print(f"Model: {MODEL} via {ZEN_URL}")
 
     init_db()
     db = SessionLocal()
@@ -1393,14 +1350,7 @@ def run_combined(estate_ids: list[int] | None = None, force: bool = False,
     print(f"Force: {force} | Max per estate: {max_per_estate}")
     print("=" * 60)
 
-    # Auto-detect Ollama
-    global OLLAMA_URL
-    if not OLLAMA_URL:
-        OLLAMA_URL = find_ollama() or start_ollama()
-    if not OLLAMA_URL:
-        print("ERROR: Cannot find or start Ollama. Aborting.")
-        return {"analyzed": 0, "errors": 1, "skipped": 0}
-    print(f"Ollama: {OLLAMA_URL}")
+    print(f"Model: {MODEL} via {ZEN_URL}")
 
     init_db()
     db = SessionLocal()
