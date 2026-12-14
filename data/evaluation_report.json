@@ -1,0 +1,83 @@
+{
+  "units": [
+    {
+      "estate_id": 204,
+      "block": "1",
+      "flat": "E",
+      "room_count_match": true,
+      "rooms_detected": 6,
+      "rooms_expected": 6,
+      "room_metrics": [
+        {
+          "name": "客飯廳",
+          "width_mae": 0,
+          "length_mae": 0,
+          "area_mae": 0,
+          "position_match": true,
+          "window_side_match": true,
+          "compass_match": true
+        },
+        {
+          "name": "主人房",
+          "width_mae": 0,
+          "length_mae": 0,
+          "area_mae": 0,
+          "position_match": true,
+          "window_side_match": false,
+          "compass_match": false
+        },
+        {
+          "name": "睡房",
+          "width_mae": 0,
+          "length_mae": 0,
+          "area_mae": 0,
+          "position_match": true,
+          "window_side_match": false,
+          "compass_match": false
+        },
+        {
+          "name": "廚房",
+          "width_mae": 0,
+          "length_mae": 0,
+          "area_mae": 0,
+          "position_match": true,
+          "window_side_match": null,
+          "compass_match": null
+        },
+        {
+          "name": "浴室",
+          "width_mae": 0,
+          "length_mae": 0,
+          "area_mae": 0,
+          "position_match": true,
+          "window_side_match": null,
+          "compass_match": null
+        },
+        {
+          "name": "露台",
+          "width_mae": 0,
+          "length_mae": 0,
+          "area_mae": 0,
+          "position_match": true,
+          "window_side_match": null,
+          "compass_match": null
+        }
+      ],
+      "overall_score": 70.0
+    }
+  ],
+  "aggregate": {
+    "total_units": 1,
+    "total_rooms": 6,
+    "avg_score": 70.0,
+    "dimension_accuracy": {
+      "width_mae_mm": 0.0,
+      "length_mae_mm": 0.0,
+      "area_mae_sqft": 0.0
+    },
+    "position_accuracy": 1.0,
+    "window_side_accuracy": 0.16666666666666666,
+    "compass_accuracy": 0.16666666666666666,
+    "room_count_accuracy": 1.0
+  }
+}

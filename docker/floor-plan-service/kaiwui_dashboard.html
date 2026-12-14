@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>嘉匯 平面圖分析報告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, 'PingFang SC', sans-serif; background: #0f172a; color: #e2e8f0; padding: 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #f8fafc; }
+  .subtitle { color: #94a3b8; margin-bottom: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+  .card { background: #1e293b; border-radius: 16px; padding: 1.5rem; border: 1px solid #334155; }
+  .card h2 { font-size: 1rem; color: #94a3b8; margin-bottom: 1rem; }
+  .stat { font-size: 2.5rem; font-weight: bold; color: #818cf8; }
+  .stat-label { font-size: 0.875rem; color: #64748b; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #334155; }
+  th { color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; }
+  .badge-s { background: #dc262620; color: #f87171; }
+  .badge-n { background: #2563eb20; color: #60a5fa; }
+  .badge-e { background: #d9770620; color: #fbbf24; }
+  .badge-w { background: #7c3aed20; color: #a78bfa; }
+  canvas { max-height: 300px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>嘉匯 平面圖分析報告</h1>
+  <p class="subtitle">28Hse ID: 嘉匯-22114 | 分析時間: 2026-08-29 23:47:23 | AI: Ollama + LLaVA 7B</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>總分析</h2>
+      <div class="stat">32/32</div>
+      <div class="stat-label">張平面圖成功分析</div>
+    </div>
+    <div class="card">
+      <h2>朝向分佈</h2>
+      <canvas id="dirChart"></canvas>
+    </div>
+    <div class="card">
+      <h2>間隔パターン</h2>
+      <canvas id="roomChart"></canvas>
+    </div>
+    <div class="card">
+      <h2>露台</h2>
+      <div class="stat">32/32</div>
+      <div class="stat-label">張有露台 (100%)</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom: 2rem;">
+    <h2>各座分佈</h2>
+    <table>
+      <thead><tr><th>座數</th><th>平面圖數</th><th>朝向</th></tr></thead>
+      <tbody><tr><td>1座</td><td>4</td><td>南:4</td></tr>
+<tr><td>2座</td><td>4</td><td>南:4</td></tr>
+<tr><td>3座</td><td>4</td><td>南:4</td></tr>
+<tr><td>5座</td><td>4</td><td>南:4</td></tr>
+<tr><td>6座</td><td>4</td><td>南:4</td></tr>
+<tr><td>7座</td><td>4</td><td>南:4</td></tr>
+<tr><td>8座</td><td>4</td><td>南:4</td></tr>
+<tr><td>9座</td><td>4</td><td>南:4</td></tr>
+</tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>各張分析結果</h2>
+    <table>
+      <thead><tr><th>名稱</th><th>朝向</th><th>房間</th><th>露台</th></tr></thead>
+      <tbody>
+        <tr><td>1座 1樓 平面圖</td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-1座 2-36樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-1座 37樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-1座 37樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-2座 1樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-2座 2-36樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-2座 37樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-2座 37樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-3座 1樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-3座 2-5樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-3座 6樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-3座 6樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-5座 1樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-5座 2-5樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-5座 6樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-5座 6樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-6座 1樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-6座 2-5樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-6座 6樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-6座 6樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-7座 1樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-7座 2-5樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-7座 6樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-7座 6樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-8座 1樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-8座 2-36樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-8座 37樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-8座 37樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-9座 1樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-9座 2-36樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-9座 37樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+        <tr><td>嘉匯平面圖-9座 37樓 </td><td>南</td><td>客廳, 主人房, 睡房, 廚房, 廁所</td><td>有</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+new Chart(document.getElementById('dirChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ["南"],
+    datasets: [{ data: [32], backgroundColor: ['#f87171','#60a5fa','#fbbf24','#a78bfa','#34d399','#fb923c','#e879f9','#38bdf8'] }]
+  },
+  options: { plugins: { legend: { labels: { color: '#94a3b8' } } } }
+});
+
+new Chart(document.getElementById('roomChart'), {
+  type: 'bar',
+  data: {
+    labels: ["主人房, 客廳, 廁所, 廚房, 睡房"],
+    datasets: [{ data: [32], backgroundColor: '#818cf8' }]
+  },
+  options: {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+      y: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>

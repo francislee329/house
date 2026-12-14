@@ -1,0 +1,24 @@
+services:
+  floor-plan-ai:
+    build: .
+    container_name: floor-plan-ai
+    ports:
+      - "8080:8080"   # API
+      - "11434:11434" # Ollama (optional, for direct access)
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_URL=http://localhost:11434
+      - OLLAMA_MODEL=llava:7b
+    restart: unless-stopped
+    # Uncomment for GPU acceleration (requires nvidia-container-toolkit)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:

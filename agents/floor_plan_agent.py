@@ -62,6 +62,28 @@ FLOOR_PLANS_DIR = os.path.join(DATA_DIR, "floor_plans")
 ZEN_URL = os.getenv("ZEN_URL", "https://opencode.ai/zen")
 MODEL = os.getenv("ZEN_MODEL", "mimo-v2.5-free")
 
+
+def _get_zen_api_key() -> str:
+    """Get Zen API key from environment or OpenCode auth.json."""
+    key = os.getenv("ZEN_API_KEY", "")
+    if key:
+        return key
+    auth_path = os.path.expanduser("~/.local/share/opencode/auth.json")
+    if os.path.exists(auth_path):
+        try:
+            with open(auth_path) as f:
+                auth = json.load(f)
+            # Try opencode (Zen) first, then opencode-go
+            for provider in ("opencode", "opencode-go"):
+                if provider in auth:
+                    return auth[provider].get("key", "")
+        except (json.JSONDecodeError, KeyError):
+            pass
+    return ""
+
+
+ZEN_API_KEY = _get_zen_api_key()
+
 # ──────────────────────────────────────────────────────────────
 # Prompts — strict, no guessing
 # ──────────────────────────────────────────────────────────────
@@ -69,26 +91,39 @@ SINGLE_UNIT_PROMPT = """Analyze this floor plan image. Only describe what you ca
 
 ANALYSIS ORDER (follow strictly):
 Step 1 — Find the ENTRANCE DOOR: Look for a door arc (扇形弧線). This is the unit entrance, typically near the corridor side.
-Step 2 — Find all ROOMS: Look for room labels (M.B.R.=主人房, B.R.=睡房, LIV.&DIN.=客飯廳, KIT.=廚房, BATH=浴室, OPEN KIT.=開放式廚房). Note each room's POSITION relative to the entrance door (above/below/left/right of door).
+Step 2 — Find all ROOMS: Look for room labels (M.B.R.=主人房, B.R.=睡房, LIV.&DIN.=客飯廳, KIT.=廚房, BATH=浴室, OPEN KIT.=開放式廚房, BAL.=露台). Note each room's POSITION relative to the entrance door (above/below/left/right of door).
 Step 3 — Find all WINDOWS: Look for thin parallel lines forming rectangular breaks in exterior wall lines. Note which ROOM each window belongs to and which SIDE of the unit it is on (same side as door, opposite side, left side, right side).
-Step 4 — Find BALCONY: Look for BAL. label with protrusion from building face.
+Step 4 — Find DIMENSIONS: Look for numbers in mm (e.g., 2700, 3375) near room walls. Extract width and length for each room.
+Step 5 — Find BALCONY: Look for BAL. label with protrusion from building face.
+
+CRITICAL DIMENSION RULES:
+- width_mm = the HORIZONTAL dimension (parallel to the entrance wall, left-to-right on the image)
+- length_mm = the VERTICAL dimension (perpendicular to the entrance wall, top-to-bottom / depth into the unit)
+- On floor plans, the shorter dimension is typically width_mm and longer is length_mm
+- If only one dimension is visible, estimate the other from room proportions
+- NEVER swap width and length — width is ALWAYS the left-right span, length is ALWAYS the depth
 
 Floor Plan Reading Rules:
 - Abbreviations: M.B.R.=主人房, B.R.(or BR)=睡房, LIV.&DIN.=客飯廳, KIT.=廚房, BATH=浴室, OPEN KIT.=開放式廚房, BAL.=露台
 - Windows: thin parallel lines forming rectangular breaks in solid wall lines
 - Door arcs: 扇形弧線 = door swing path
+- Dimensions: numbers in mm near walls (e.g., 2700 = 2700mm)
 - Do NOT guess compass directions - just describe positions relative to the entrance door
 
 Return ONLY a JSON object:
 {
   "entrance_position": "top",
   "rooms": [
-    {"name": "客廳", "position": "bottom", "has_window": true, "window_side": "bottom"},
-    {"name": "主人房", "position": "right", "has_window": true, "window_side": "right"},
-    {"name": "睡房", "position": "left", "has_window": true, "window_side": "left"}
+    {"name": "客飯廳", "type": "living_dining", "position": "bottom", "has_window": true, "window_side": "bottom", "width_mm": 2700, "length_mm": 5250},
+    {"name": "主人房", "type": "master_bedroom", "position": "left", "has_window": true, "window_side": "bottom", "width_mm": 2450, "length_mm": 3375},
+    {"name": "睡房", "type": "bedroom", "position": "center", "has_window": true, "window_side": "bottom", "width_mm": 2050, "length_mm": 2400},
+    {"name": "廚房", "type": "kitchen", "position": "top_right", "has_window": false, "window_side": null, "width_mm": 650, "length_mm": 1000},
+    {"name": "浴室", "type": "bathroom", "position": "top_left", "has_window": false, "window_side": null, "width_mm": 1600, "length_mm": 2150},
+    {"name": "露台", "type": "balcony", "position": "bottom_right", "has_window": false, "window_side": null, "width_mm": 750, "length_mm": 450}
   ],
   "balcony_position": "bottom",
-  "has_balcony": true
+  "has_balcony": true,
+  "kitchen_type": "open"
 }"""
 
 MULTI_UNIT_PROMPT = """Analyze this building-level floor plan. Each unit has rooms with windows.
@@ -294,10 +329,17 @@ def _compress_image_bytes(data: bytes, max_size: int = 800, quality: int = 80) -
 # Zen API analysis
 # ──────────────────────────────────────────────────────────────
 def _call_zen(image_b64: str, prompt: str, max_tokens: int = 600) -> str | None:
-    """Call OpenCode Zen API with an image and prompt, return raw text response."""
+    """Call OpenCode Zen API with an image and prompt, return raw text response.
+
+    Includes retry logic with exponential backoff for rate limiting (HTTP 429).
+    """
     if not ZEN_URL:
         print("[floor_plan] ERROR: No Zen endpoint available")
         return None
+
+    headers = {"Content-Type": "application/json"}
+    if ZEN_API_KEY:
+        headers["Authorization"] = f"Bearer {ZEN_API_KEY}"
 
     payload = {
         "model": MODEL,
@@ -314,20 +356,30 @@ def _call_zen(image_b64: str, prompt: str, max_tokens: int = 600) -> str | None:
         "temperature": 0.1,
     }
 
-    t0 = time.time()
-    try:
-        resp = httpx.post(f"{ZEN_URL}/v1/chat/completions", json=payload, timeout=180)
-        resp.raise_for_status()
-        elapsed = time.time() - t0
-        raw = resp.json()["choices"][0]["message"]["content"].strip()
-        print(f"[floor_plan] Zen responded in {elapsed:.0f}s, {len(raw)} chars")
-        return raw
-    except httpx.TimeoutException:
-        print("[floor_plan] Zen timed out (180s)")
-        return None
-    except Exception as e:
-        print(f"[floor_plan] Zen error: {e}")
-        return None
+    max_retries = 3
+    for attempt in range(max_retries):
+        t0 = time.time()
+        try:
+            resp = httpx.post(f"{ZEN_URL}/v1/chat/completions", json=payload, headers=headers, timeout=180)
+            if resp.status_code == 429:
+                retry_after = int(resp.headers.get("Retry-After", 10))
+                wait = max(retry_after, 5 * (2 ** attempt))
+                print(f"[floor_plan] Zen rate limited (429), retrying in {wait}s (attempt {attempt + 1}/{max_retries})")
+                time.sleep(wait)
+                continue
+            resp.raise_for_status()
+            elapsed = time.time() - t0
+            raw = resp.json()["choices"][0]["message"]["content"].strip()
+            print(f"[floor_plan] Zen responded in {elapsed:.0f}s, {len(raw)} chars")
+            return raw
+        except httpx.TimeoutException:
+            print("[floor_plan] Zen timed out (180s)")
+            return None
+        except Exception as e:
+            print(f"[floor_plan] Zen error: {e}")
+            return None
+    print(f"[floor_plan] Zen failed after {max_retries} retries")
+    return None
 
 
 def _parse_json(raw: str):
@@ -361,36 +413,78 @@ def analyze_single_unit(image_path: str, overall_facing: str = None) -> dict | N
                        If None, room positions are returned as-is.
     """
     image_b64 = _compress_image_file(image_path)
-    raw = _call_zen(image_b64, SINGLE_UNIT_PROMPT, max_tokens=600)
+    raw = _call_zen(image_b64, SINGLE_UNIT_PROMPT, max_tokens=800)
     parsed = _parse_json(raw)
     if not parsed:
         return None
 
     rooms_raw = parsed.get("rooms", [])
     
+    # Process rooms with dimensions
+    room_details = []
+    for r in rooms_raw:
+        if not isinstance(r, dict):
+            continue
+        
+        room = {
+            "name": r.get("name", "?"),
+            "type": r.get("type", "unknown"),
+            "position": r.get("position", "unknown"),
+            "has_window": r.get("has_window", False),
+            "window_side": r.get("window_side"),
+            "window_facing": "unknown",
+            "width_mm": r.get("width_mm"),
+            "length_mm": r.get("length_mm"),
+            "area_sqft": None,
+        }
+        
+        # Calculate area in sqft if dimensions available
+        if room["width_mm"] and room["length_mm"]:
+            area_sqmm = room["width_mm"] * room["length_mm"]
+            room["area_sqft"] = round(area_sqmm / 92903.04)  # 1 sqft = 92903.04 sqmm
+        
+        room_details.append(room)
+    
     # If we have overall_facing, convert positions to compass directions
     if overall_facing and overall_facing != "unknown":
-        room_windows = convert_positions_to_compass(parsed, overall_facing)
-        room_names = [r["name"] for r in room_windows]
-    else:
-        # Fallback: use raw AI results
-        room_names = []
-        room_windows = []
+        # Create a mock ai_result for convert_positions_to_compass
+        ai_result = {"rooms": []}
         for r in rooms_raw:
-            if isinstance(r, dict):
-                room_names.append(r.get("name", "?"))
-                room_windows.append({"name": r.get("name", "?"), "window_facing": r.get("window_facing", "unknown")})
+            if isinstance(r, dict) and r.get("has_window"):
+                ai_result["rooms"].append({
+                    "name": r.get("name", "?"),
+                    "has_window": True,
+                    "window_side": r.get("window_side", "unknown"),
+                })
+        
+        room_windows = convert_positions_to_compass(ai_result, overall_facing)
+        
+        # Merge compass directions back into room_details
+        compass_map = {rw["name"]: rw["window_facing"] for rw in room_windows}
+        for room in room_details:
+            if room["name"] in compass_map:
+                room["window_facing"] = compass_map[room["name"]]
+    
+    # Extract kitchen type
+    kitchen_type = "unknown"
+    for r in rooms_raw:
+        if isinstance(r, dict) and r.get("type") == "kitchen":
+            name = r.get("name", "")
+            if "開放" in name or "OPEN" in name.upper():
+                kitchen_type = "open"
             else:
-                room_names.append(str(r))
-                room_windows.append({"name": str(r), "window_facing": "unknown"})
-
+                kitchen_type = "enclosed"
+            break
+    
     facing = overall_facing or parsed.get("overall_facing", "")
     return {
         "compass_found": bool(overall_facing),
         "compass_direction": facing,
-        "rooms": room_names,
-        "room_windows": room_windows,
+        "rooms": [r["name"] for r in room_details],
+        "room_windows": [{"name": r["name"], "window_facing": r["window_facing"]} for r in room_details],
+        "room_details": room_details,
         "has_balcony": parsed.get("has_balcony", False),
+        "kitchen_type": kitchen_type,
         "overall_orientation": facing,
     }
 

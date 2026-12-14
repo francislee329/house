@@ -14,6 +14,7 @@ export interface Estate {
   developer_info?: {
     rating: string;
     label: string;
+    name_zh: string;
     description: string;
     pros: string[];
     cons: string[];
@@ -23,7 +24,7 @@ export interface Estate {
     name_zh: string;
     district: string;
     description: string;
-    top_schools: string[];
+    top_schools: { name: string; type: "官立" | "津貼" | "直資" }[];
   };
   avg_price_per_sqft: number;
   facilities: string[];
@@ -45,6 +46,7 @@ export interface Estate {
     elevator_reliability: string;
     resale_difficulty: string;
   };
+  listing_count?: number;
 }
 
 export interface Listing {
@@ -64,6 +66,8 @@ export interface Listing {
   listed_date: string;
   value_score: number;
   estate_name: string;
+  overall_orientation: string;
+  room_windows: string[] | { name: string; window_facing: string }[];
 }
 
 export interface RankedListing {
@@ -75,6 +79,8 @@ export interface RankedListing {
   price: number;
   price_per_sqft: number;
   value_score: number;
+  overall_orientation: string;
+  room_windows: string[] | { name: string; window_facing: string }[];
   score_breakdown: ScoreBreakdown;
 }
 
@@ -163,16 +169,111 @@ export interface CompareItem {
   developer_info?: {
     rating: string;
     label: string;
+    name_zh: string;
     description: string;
     pros: string[];
     cons: string[];
   };
 }
 
+export interface FloorPlan {
+  id: number;
+  estate_id: number;
+  block: string;
+  flat: string;
+  image_path: string;
+  image_url: string | null;
+  compass_found: boolean;
+  compass_direction: string;
+  rooms: string[] | { name: string; window_facing: string }[];
+  room_details: RoomDetail[] | null;
+  overall_orientation: string;
+  lighting_advice: string | null;
+  analyzed_at: string | null;
+  min_area: number | null;
+  max_area: number | null;
+  bedroom_category: string | null;
+  matched_centanet_type: string | null;
+}
+
+export interface RoomDetail {
+  name: string;
+  type: string;
+  position: string;
+  has_window: boolean;
+  window_side: string | null;
+  window_facing: string | null;
+  width_mm: number | null;
+  length_mm: number | null;
+  area_sqft: number | null;
+}
+
 export interface PriceHistoryPoint {
   month: string;
   avg_price_per_sqft: number;
   volume: number;
+  avg_psf_1房?: number | null;
+  avg_psf_2房?: number | null;
+  avg_psf_3房?: number | null;
+}
+
+export interface PropertyIndexPoint {
+  date: string;
+  index_type: string;
+  value: number;
+  change_week_pct: number | null;
+  change_month_pct: number | null;
+  region: string;
+  unit_size: string;
+}
+
+export interface PropertyIndexLatest {
+  CCL?: {
+    date: string;
+    value: number;
+    change_week_pct: number | null;
+    change_month_pct: number | null;
+  };
+  CCI?: {
+    date: string;
+    value: number;
+    change_week_pct: number | null;
+    change_month_pct: number | null;
+  };
+}
+
+export interface NewProperty {
+  id: number;
+  name: string;
+  district: string;
+  developer: string;
+  status: string;
+  first_sale_date: string | null;
+  first_price_list_date: string | null;
+  estimated_completion: string | null;
+  starting_price: number | null;
+  price_per_sqft: number | null;
+  price_per_sqft_2room: number | null;
+  unit_count: number | null;
+  property_url: string;
+  peer_estates: { name: string; avg_price_per_sqft: number }[];
+}
+
+export interface NewPropertyPriceList {
+  id: number;
+  date: string;
+  number: string;
+  pdf_url: string;
+}
+
+export interface NewPropertyTransaction {
+  id: number;
+  sale_date: string;
+  address: string;
+  layout: string;
+  price: number;
+  area_sqft: number;
+  price_per_sqft: number;
 }
 
 export interface RoomTrendData {
@@ -218,12 +319,16 @@ export const api = {
     fetchAPI<{ transactions: Transaction[] }>("/transactions", { estate_id: estateId, limit: limit.toString() }),
   getChartData: (estateId: number, period = "3y") =>
     fetchAPI<{ estate_name: string; period: string; data: PriceHistoryPoint[] }>(`/chart/${estateId}`, { period }),
+  getChartDataByRoom: (estateId: number, period = "3y") =>
+    fetchAPI<{ estate_id: number; period: string; data: { month: string; avg_psf_1房: number | null; avg_psf_2房: number | null; avg_psf_3房: number | null }[] }>(`/chart-by-room/${estateId}`, { period }),
   compare: (ids: number[]) =>
     fetchAPI<{ listings: CompareItem[] }>("/compare", { ids: ids.join(",") }),
   getTransactionsByRoom: () =>
     fetchAPI<Record<string, RoomGroup>>("/transactions/by-room"),
   getTransactionsByRoomEstate: (estateId: number) =>
     fetchAPI<{ estate_name: string; rooms: Record<string, RoomGroup> }>(`/transactions/by-room/${estateId}`),
+  getFloorPlans: (estateId: number) =>
+    fetchAPI<{ floor_plans: FloorPlan[] }>(`/floor-plans/${estateId}`),
   getInvestmentAnalysis: (estateId: number, price?: number, area?: number) => {
     const params: Record<string, string> = {};
     if (price) params.price = price.toString();
@@ -276,5 +381,70 @@ export const api = {
         resale_difficulty: string;
       };
     }>("/investment-analysis/" + estateId, params);
+  },
+  getPropertyIndex: (params?: { index_type?: string; region?: string; unit_size?: string; months?: number }) =>
+    fetchAPI<PropertyIndexPoint[]>("/property-index", params),
+  getPropertyIndexLatest: () =>
+    fetchAPI<PropertyIndexLatest>("/property-index/latest"),
+  getNewProperties: (params?: { district?: string; status?: string }) =>
+    fetchAPI<NewProperty[]>("/new-properties", params),
+  getNewPropertyPriceLists: (propertyId: number) =>
+    fetchAPI<NewPropertyPriceList[]>(`/new-properties/${propertyId}/price-lists`),
+  getNewPropertyTransactions: (propertyId: number) =>
+    fetchAPI<NewPropertyTransaction[]>(`/new-properties/${propertyId}/transactions`),
+};
+
+// ── Floorplan-to-3D Integration ──────────────────────────────────────────
+
+const FLOORPLAN_3D_BASE = process.env.NEXT_PUBLIC_FLOORPLAN_3D_URL || "http://localhost:8001";
+
+export interface SegmentationPolygon {
+  outer: [number, number][];
+  holes?: [number, number][][];
+}
+
+export interface SegmentationResult {
+  canvas_size: [number, number];
+  content_rect: [number, number, number, number];
+  polygons: {
+    wall?: SegmentationPolygon[];
+    door?: SegmentationPolygon[];
+    window?: SegmentationPolygon[];
+  };
+}
+
+export const floorplan3dApi = {
+  /**
+   * Extract polygons from a floor plan image (SVG or PNG).
+   * Calls the Yytsi/floorplan-to-3d sidecar service.
+   */
+  async extract(file: File): Promise<SegmentationResult> {
+    const formData = new FormData();
+    formData.append("file", file);
+    
+    const res = await fetch(`${FLOORPLAN_3D_BASE}/extract`, {
+      method: "POST",
+      body: formData,
+    });
+    
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`Extraction failed (${res.status}): ${text}`);
+    }
+    
+    return res.json();
+  },
+
+  /**
+   * Check if the floorplan-to-3d service is healthy.
+   */
+  async healthCheck(): Promise<boolean> {
+    try {
+      const res = await fetch(`${FLOORPLAN_3D_BASE}/healthz`);
+      const data = await res.json();
+      return data.ok === true;
+    } catch {
+      return false;
+    }
   },
 };

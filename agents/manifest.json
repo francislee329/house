@@ -104,6 +104,582 @@
       "api_changes": [],
       "types_updated": false,
       "summary": "Types updated, 0 API changes detected"
+    },
+    {
+      "agent": "floor_plan",
+      "summary": "Analyzed 3 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 3,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 0 floor plans, 0 errors, 1 skipped",
+      "results": {
+        "analyzed": 0,
+        "errors": 0,
+        "skipped": 1,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "28hse",
+      "summary": "Analyzed 45 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 45,
+        "errors": 0,
+        "skipped": 0,
+        "details": [
+          {
+            "estate": "嘉匯",
+            "name": "block_0",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "block_1",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "block_2",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "block_3",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "block_4",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 40 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 40,
+        "errors": 0,
+        "skipped": 0,
+        "details": [
+          {
+            "estate": "嘉匯",
+            "name": "1BR_12239",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "2BR_12393",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "2BR_12445",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "1BR_12381",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "1BR_12243",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 64 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 64,
+        "errors": 0,
+        "skipped": 0,
+        "details": [
+          {
+            "estate": "嘉匯",
+            "name": "1BR_12239",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "2BR_12393",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "2BR_12445",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "1BR_12381",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "1BR_12243",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "1BR_12377",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "1BR_12379",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "3BR_12448",
+            "units": 8,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 8 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 8,
+        "errors": 0,
+        "skipped": 0,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "combined",
+      "summary": "Analyzed 80 floor plans, 0 errors, 2 mismatches",
+      "results": {
+        "analyzed": 80,
+        "errors": 0,
+        "skipped": 0,
+        "mismatches": [
+          {
+            "block": "1",
+            "unit": "A",
+            "28hse_rooms": "2房",
+            "28hse_count": 2,
+            "centanet_count": 1,
+            "centanet_name": "1BR_12239"
+          },
+          {
+            "block": "1",
+            "unit": "F",
+            "28hse_rooms": "2房",
+            "28hse_count": 2,
+            "centanet_count": 3,
+            "centanet_name": "3BR_12448"
+          }
+        ],
+        "details": [
+          {
+            "estate": "嘉匯",
+            "hse_blocks": 10,
+            "centanet_types": 8,
+            "mismatches": 2
+          }
+        ]
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "combined",
+      "summary": "Analyzed 80 floor plans, 0 errors, 0 mismatches",
+      "results": {
+        "analyzed": 80,
+        "errors": 0,
+        "skipped": 0,
+        "mismatches": [],
+        "details": [
+          {
+            "estate": "嘉匯",
+            "hse_blocks": 10,
+            "centanet_types": 8,
+            "mismatches": 0
+          }
+        ]
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "combined",
+      "summary": "Analyzed 67 floor plans, 0 errors, 0 mismatches",
+      "results": {
+        "analyzed": 67,
+        "errors": 0,
+        "skipped": 0,
+        "mismatches": [],
+        "details": [
+          {
+            "estate": "嘉匯",
+            "hse_blocks": 8,
+            "centanet_types": 8,
+            "mismatches": 0
+          }
+        ]
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "combined",
+      "summary": "Analyzed 66 floor plans, 0 errors, 0 mismatches",
+      "results": {
+        "analyzed": 66,
+        "errors": 0,
+        "skipped": 0,
+        "mismatches": [],
+        "details": [
+          {
+            "estate": "嘉匯",
+            "hse_blocks": 5,
+            "centanet_types": 34,
+            "mismatches": 0
+          }
+        ]
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "28hse",
+      "summary": "Analyzed 2 floor plans, 3 errors, 0 skipped",
+      "results": {
+        "analyzed": 2,
+        "errors": 3,
+        "skipped": 0,
+        "details": [
+          {
+            "estate": "嘉匯",
+            "name": "block_0",
+            "units": 1,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          },
+          {
+            "estate": "嘉匯",
+            "name": "block_1",
+            "units": 1,
+            "validation": {
+              "match": false,
+              "warnings": [
+                "No known layout for this block"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "combined",
+      "summary": "Analyzed 42 floor plans, 0 errors, 0 mismatches",
+      "results": {
+        "analyzed": 42,
+        "errors": 0,
+        "skipped": 0,
+        "mismatches": [],
+        "details": [
+          {
+            "estate": "嘉匯",
+            "hse_blocks": 10,
+            "centanet_types": 34,
+            "mismatches": 0
+          }
+        ]
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 5 floor plans, 0 errors, 3 skipped",
+      "results": {
+        "analyzed": 5,
+        "errors": 0,
+        "skipped": 3,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 10 floor plans, 0 errors, 1 skipped",
+      "results": {
+        "analyzed": 10,
+        "errors": 0,
+        "skipped": 1,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 5 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 5,
+        "errors": 0,
+        "skipped": 0,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 5 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 5,
+        "errors": 0,
+        "skipped": 0,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 20 floor plans, 0 errors, 1 skipped",
+      "results": {
+        "analyzed": 20,
+        "errors": 0,
+        "skipped": 1,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 10 floor plans, 0 errors, 3 skipped",
+      "results": {
+        "analyzed": 10,
+        "errors": 0,
+        "skipped": 3,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 5 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 5,
+        "errors": 0,
+        "skipped": 0,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 0 floor plans, 0 errors, 1 skipped",
+      "results": {
+        "analyzed": 0,
+        "errors": 0,
+        "skipped": 1,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 15 floor plans, 0 errors, 1 skipped",
+      "results": {
+        "analyzed": 15,
+        "errors": 0,
+        "skipped": 1,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 3 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 5 floor plans, 0 errors, 1 skipped",
+      "results": {
+        "analyzed": 5,
+        "errors": 0,
+        "skipped": 1,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 5 floor plans, 0 errors, 0 skipped",
+      "results": {
+        "analyzed": 5,
+        "errors": 0,
+        "skipped": 0,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 0 floor plans, 2 errors, 0 skipped",
+      "results": {
+        "analyzed": 0,
+        "errors": 2,
+        "skipped": 0,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 0 floor plans, 1 errors, 0 skipped",
+      "results": {
+        "analyzed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "details": []
+      }
+    },
+    {
+      "agent": "floor_plan",
+      "source": "centanet",
+      "summary": "Analyzed 0 floor plans, 1 errors, 0 skipped",
+      "results": {
+        "analyzed": 0,
+        "errors": 1,
+        "skipped": 0,
+        "details": []
+      }
     }
   ]
 }

@@ -48,14 +48,23 @@ Frontend: Next.js 14 + TypeScript + Tailwind + Recharts
 | `GET /api/listings` | Search listings (filter by estate, price, area, bedrooms) |
 | `GET /api/ranking` | Properties ranked by value score |
 | `GET /api/transactions` | Recent transactions per estate |
+| `GET /api/transactions/by-room` | Transactions grouped by room type |
 | `GET /api/chart/{id}` | Price history for charts |
+| `GET /api/chart-by-room/{id}` | Price history by room type |
 | `GET /api/compare` | Compare 2-3 listings |
+| `GET /api/investment-analysis/{id}` | Investment analysis (cash flow, stress test) |
+| `GET /api/property-index` | CCL/CCI property index history |
+| `GET /api/property-index/latest` | Latest CCL and CCI values |
+| `GET /api/new-properties` | New property listings (一手樓) |
+| `GET /api/floor-plans/{id}` | Floor plans with room details |
+| `POST /api/segment` | Segment floor plan via ResNet-UNet |
 
 ## Value Scoring Model
 
-Score (0-100) based on 5 weighted factors:
-- **Price vs Historical Average** (30%) — lower = better value
-- **Price vs Peer Estates** (25%) — cheaper than comparable estates
+Score (0-100) based on 6 weighted factors:
+- **Price vs Historical Average** (25%) — lower = better value
+- **Price vs Peer Estates** (20%) — cheaper than comparable estates
 - **Rental Yield** (20%) — estimated annual rent / price
 - **Location Quality** (15%) — MTR proximity + school net
 - **Building Condition** (10%) — newer = better condition
+- **Risk Penalty** (10%) — maintenance cost, noise, pest risk, elevator reliability, resale difficulty

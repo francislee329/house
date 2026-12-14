@@ -1,0 +1,3 @@
+#!/bin/bash
+export UV_PROJECT_ENVIRONMENT=/workspace/House/.venv-linux
+exec uv "$@"

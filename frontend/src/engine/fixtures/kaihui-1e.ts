@@ -1,0 +1,75 @@
+import type { RawRoom } from "../types";
+
+/** 嘉匯 1座 E室 — dimensions matched to actual floor plan layout (Centanet image 204_2房_12393) */
+export const KAIHUI_1E_ROOMS: RawRoom[] = [
+  {
+    name: "客飯廳",
+    type: "living_dining",
+    position: "bottom",
+    has_window: true,
+    window_side: "bottom",
+    window_facing: "S",
+    width_mm: 2700,
+    length_mm: 5250,
+    area_sqft: 151,
+  },
+  {
+    name: "主人房",
+    type: "master_bedroom",
+    position: "left",
+    has_window: true,
+    window_side: "bottom",
+    window_facing: "S",
+    width_mm: 2450,
+    length_mm: 3375,
+    area_sqft: 90,
+  },
+  {
+    name: "睡房",
+    type: "bedroom",
+    position: "center",
+    has_window: true,
+    window_side: "bottom",
+    window_facing: "S",
+    width_mm: 2050,
+    length_mm: 2400,
+    area_sqft: 53,
+  },
+  {
+    name: "浴室",
+    type: "bathroom",
+    position: "top_left",
+    has_window: false,
+    window_side: null,
+    width_mm: 1600,
+    length_mm: 2150,
+    area_sqft: 37,
+  },
+  {
+    name: "廚房",
+    type: "kitchen",
+    position: "top_right",
+    has_window: false,
+    window_side: null,
+    width_mm: 650,
+    length_mm: 1000,
+    area_sqft: 7,
+  },
+  {
+    name: "露台",
+    type: "balcony",
+    position: "bottom_right",
+    has_window: false,
+    window_side: null,
+    width_mm: 750,
+    length_mm: 450,
+    area_sqft: 4,
+  },
+];
+
+export const KAIHUI_1E_WRAPPED = {
+  rooms: KAIHUI_1E_ROOMS,
+  total_rooms: 6,
+  has_balcony: true,
+  kitchen_type: "open",
+};

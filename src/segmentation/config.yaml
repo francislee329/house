@@ -1,0 +1,10 @@
+# ResNet34-UNet for floor-plan segmentation.
+
+data:
+  image_size: [512, 512]
+  normalize: true
+  letterbox: true
+
+model:
+  encoder_name: resnet34
+  encoder_weights: imagenet

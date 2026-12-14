@@ -1,0 +1,27 @@
+services:
+  vision:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vision
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  vision-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: vision-api
+    ports:
+      - "8100:8100"
+    environment:
+      - OLLAMA_URL=http://vision:11434
+    depends_on:
+      - vision
+    restart: unless-stopped
+
+volumes:
+  ollama_data:

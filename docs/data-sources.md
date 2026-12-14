@@ -8,6 +8,20 @@
 - **Method**: HTTP scraping of public JSON endpoints
 - **Fallback**: Generated sample data based on known market prices
 
+### Centaline Centadata (中原數據)
+- **URL**: https://hk.centanet.com/CCI
+- **Data**: CCL (中原城市領先指數) and CCI (中原城市大型屋苑領先指數) property price indices
+- **Scraper**: `src/scrapers/centadata.py`
+- **Method**: HTTP scraping of index pages + synthetic historical data generation
+- **Includes**: Regional breakdowns (Hong Kong, Kowloon, NT East, NT West) and unit size categories
+- **New Properties**: Also scrapes 一手樓 (new development) listings from Centanet, including 2-room PSF from detail page transaction tables
+
+### District Peer Estate Scraping
+- **Data**: Top 3 estates by avg PSF for districts not in the database (e.g. 紅磡, 旺角, 柴灣)
+- **Scraper**: `_scrape_district_peer_estates()` in `src/api/main.py`
+- **Method**: Parses `a.property-text` cards from Centanet listing pages, extracts PSF from `.area-price` elements
+- **Use Case**: Fallback for new properties whose district doesn't match any tracked estate
+
 ### 28Hse (香港屋網)
 - **URL**: https://www.28hse.com
 - **Data**: Current listings, valuations, recent transactions
@@ -40,6 +54,8 @@ Manually compiled from public sources:
 | Listings | On scraper run |
 | Transactions | On scraper run |
 | Price history | Monthly |
+| Property index (CCL/CCI) | Weekly (synthetic from current values) |
+| New properties | On scraper run |
 | Estate metadata | Manual (rarely changes) |
 
 ## Sample Data

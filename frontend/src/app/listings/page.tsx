@@ -30,38 +30,43 @@ function ListingsContent() {
   }, [searchParams]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-in">
       <div>
-        <h1 className="text-2xl font-bold">放盤搜尋</h1>
-        <p className="text-zinc-500 text-sm">共 {total} 個放盤</p>
+        <h1 className="text-2xl font-bold text-white/90">放盤搜尋</h1>
+        <p className="text-white/50 text-sm">共 {total} 個放盤</p>
       </div>
 
-      <FilterBar estates={estates} />
+      <div className="bg-white/[0.03] rounded-xl p-4">
+        <FilterBar estates={estates} />
+      </div>
 
       {loading ? (
-        <div className="text-center py-10 text-zinc-500">載入中...</div>
+        <div className="text-center py-16 text-white/50">載入中...</div>
       ) : listings.length === 0 ? (
-        <div className="text-center py-10 text-zinc-500">無結果</div>
+        <div className="text-center py-16 text-white/50">無結果</div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="text-xs text-zinc-500 border-b border-zinc-800">
-                <th className="py-2 px-3 text-left">位置</th>
-                <th className="py-2 px-3 text-left">樓層</th>
-                <th className="py-2 px-3 text-left">間隔</th>
-                <th className="py-2 px-3 text-right">實用面積</th>
-                <th className="py-2 px-3 text-right">售價</th>
-                <th className="py-2 px-3 text-right">呎價</th>
-                <th className="py-2 px-3 text-center">價值評分</th>
-              </tr>
-            </thead>
-            <tbody>
-              {listings.map((l) => (
-                <ListingRow key={l.id} listing={l} showEstate />
-              ))}
-            </tbody>
-          </table>
+        <div className="bg-white/[0.03] rounded-xl overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="text-[11px] text-white/50 uppercase tracking-wider border-b border-white/[0.04]">
+                  <th className="py-3 px-4 text-left">位置</th>
+                  <th className="py-3 px-4 text-left">樓層</th>
+                  <th className="py-3 px-4 text-left">間隔</th>
+                  <th className="py-3 px-4 text-right">實用面積</th>
+                  <th className="py-3 px-4 text-right">售價</th>
+                  <th className="py-3 px-4 text-right">呎價</th>
+                  <th className="py-3 px-4 text-center">朝向</th>
+                  <th className="py-3 px-4 text-center">價值評分</th>
+                </tr>
+              </thead>
+              <tbody>
+                {listings.map((l) => (
+                  <ListingRow key={l.id} listing={l} showEstate />
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>
@@ -70,7 +75,7 @@ function ListingsContent() {
 
 export default function ListingsPage() {
   return (
-    <Suspense fallback={<div className="text-center py-10 text-zinc-500">載入中...</div>}>
+    <Suspense fallback={<div className="text-center py-16 text-white/50">載入中...</div>}>
       <ListingsContent />
     </Suspense>
   );

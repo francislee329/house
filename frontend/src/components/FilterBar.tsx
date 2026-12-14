@@ -27,13 +27,13 @@ export default function FilterBar({ estates }: Props) {
   };
 
   return (
-    <div className="flex flex-wrap items-end gap-3 p-4 rounded-xl bg-[#13131a] border border-zinc-800">
+    <div className="flex flex-wrap items-end gap-3">
       <div className="flex flex-col gap-1">
-        <label className="text-xs text-zinc-500">屋苑</label>
+        <label className="text-[11px] text-white/50 uppercase tracking-wider">屋苑</label>
         <select
           value={filters.estate_id}
           onChange={(e) => setFilters({ ...filters, estate_id: e.target.value })}
-          className="bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm"
+          className="bg-white/[0.04] border border-white/[0.06] rounded-lg px-3 py-2 text-sm text-white/70 focus:outline-none focus:border-slate-500/40 transition"
         >
           <option value="">全部</option>
           {estates.map((e) => (
@@ -42,41 +42,41 @@ export default function FilterBar({ estates }: Props) {
         </select>
       </div>
       <div className="flex flex-col gap-1">
-        <label className="text-xs text-zinc-500">最低價</label>
+        <label className="text-[11px] text-white/50 uppercase tracking-wider">最低價</label>
         <input
           type="number"
           placeholder="不限"
           value={filters.min_price}
           onChange={(e) => setFilters({ ...filters, min_price: e.target.value })}
-          className="bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm w-28"
+          className="bg-white/[0.04] border border-white/[0.06] rounded-lg px-3 py-2 text-sm text-white/70 w-28 focus:outline-none focus:border-slate-500/40 transition placeholder:text-white/40"
         />
       </div>
       <div className="flex flex-col gap-1">
-        <label className="text-xs text-zinc-500">最高價</label>
+        <label className="text-[11px] text-white/50 uppercase tracking-wider">最高價</label>
         <input
           type="number"
           placeholder="不限"
           value={filters.max_price}
           onChange={(e) => setFilters({ ...filters, max_price: e.target.value })}
-          className="bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm w-28"
+          className="bg-white/[0.04] border border-white/[0.06] rounded-lg px-3 py-2 text-sm text-white/70 w-28 focus:outline-none focus:border-slate-500/40 transition placeholder:text-white/40"
         />
       </div>
       <div className="flex flex-col gap-1">
-        <label className="text-xs text-zinc-500">最低實用面積(呎)</label>
+        <label className="text-[11px] text-white/50 uppercase tracking-wider">最低面積(呎)</label>
         <input
           type="number"
           placeholder="不限"
           value={filters.min_area}
           onChange={(e) => setFilters({ ...filters, min_area: e.target.value })}
-          className="bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm w-24"
+          className="bg-white/[0.04] border border-white/[0.06] rounded-lg px-3 py-2 text-sm text-white/70 w-24 focus:outline-none focus:border-slate-500/40 transition placeholder:text-white/40"
         />
       </div>
       <div className="flex flex-col gap-1">
-        <label className="text-xs text-zinc-500">房間</label>
+        <label className="text-[11px] text-white/50 uppercase tracking-wider">房間</label>
         <select
           value={filters.bedrooms}
           onChange={(e) => setFilters({ ...filters, bedrooms: e.target.value })}
-          className="bg-zinc-900 border border-zinc-700 rounded-lg px-3 py-2 text-sm"
+          className="bg-white/[0.04] border border-white/[0.06] rounded-lg px-3 py-2 text-sm text-white/70 focus:outline-none focus:border-slate-500/40 transition"
         >
           <option value="">全部</option>
           <option value="1">1房</option>
@@ -86,7 +86,7 @@ export default function FilterBar({ estates }: Props) {
       </div>
       <button
         onClick={applyFilters}
-        className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+        className="bg-slate-700 hover:bg-slate-600 text-white px-5 py-2 rounded-lg text-sm font-medium transition shadow-lg shadow-slate-700/20"
       >
         搜尋
       </button>

@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenCode Telegram Bridge
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/workspace/House
+ExecStart=/usr/local/bin/python3 /workspace/House/scripts/telegram_bridge.py
+Restart=always
+RestartSec=10
+Environment=TERM=dumb
+
+# Logging
+StandardOutput=append:/workspace/House/data/telegram_bridge.log
+StandardError=append:/workspace/House/data/telegram_bridge.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,72 @@
+{
+  "2/C": {
+    "unit_plan_group_id": 12395,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12395_2000_Centaline.png&org=Y",
+    "bedroom_name": "2房",
+    "min_area": 455,
+    "max_area": 455
+  },
+  "2/F": {
+    "unit_plan_group_id": 12445,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12445_2000_Centaline.png&org=Y",
+    "bedroom_name": "2房",
+    "min_area": 478,
+    "max_area": 515
+  },
+  "3/H": {
+    "unit_plan_group_id": 12413,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12413_2000_Centaline.png&org=Y",
+    "bedroom_name": "2房",
+    "min_area": 475,
+    "max_area": 480
+  },
+  "5/A": {
+    "unit_plan_group_id": 12498,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12498_2000_Centaline.png&org=Y",
+    "bedroom_name": "3房",
+    "min_area": 685,
+    "max_area": 726
+  },
+  "5/C": {
+    "unit_plan_group_id": 12402,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12402_2000_Centaline.png&org=Y",
+    "bedroom_name": "2房",
+    "min_area": 446,
+    "max_area": 472
+  },
+  "6/A": {
+    "unit_plan_group_id": 12402,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12402_2000_Centaline.png&org=Y",
+    "bedroom_name": "2房",
+    "min_area": 446,
+    "max_area": 472
+  },
+  "7/E": {
+    "unit_plan_group_id": 12243,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12243_2000_Centaline.png&org=Y",
+    "bedroom_name": "1房",
+    "min_area": 357,
+    "max_area": 358
+  },
+  "8/A": {
+    "unit_plan_group_id": 12377,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12377_2000_Centaline.png&org=Y",
+    "bedroom_name": "1房",
+    "min_area": 371,
+    "max_area": 372
+  },
+  "8/E": {
+    "unit_plan_group_id": 12239,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12239_2000_Centaline.png&org=Y",
+    "bedroom_name": "1房",
+    "min_area": 348,
+    "max_area": 356
+  },
+  "9/E": {
+    "unit_plan_group_id": 12448,
+    "img_url": "https://hkfloorplan.centanet.com/img/img.aspx?dir=unitplangp\\20251205&name=12448_2000_Centaline.png&org=Y",
+    "bedroom_name": "3房",
+    "min_area": 632,
+    "max_area": 632
+  }
+}

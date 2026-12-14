@@ -1,0 +1,244 @@
+{
+  "12239": {
+    "bedroom_name": "1房",
+    "min_area": 348,
+    "max_area": 356,
+    "trans_cnt": 17,
+    "block_flat_dist": {
+      "8/E": 42,
+      "3/F": 14,
+      "6/F": 7,
+      "3/C": 7
+    }
+  },
+  "12393": {
+    "bedroom_name": "2房",
+    "min_area": 431,
+    "max_area": 453,
+    "trans_cnt": 32,
+    "block_flat_dist": {
+      "1/E": 65,
+      "9/B": 26,
+      "8/B": 39
+    }
+  },
+  "12445": {
+    "bedroom_name": "2房",
+    "min_area": 478,
+    "max_area": 515,
+    "trans_cnt": 38,
+    "block_flat_dist": {
+      "2/F": 56,
+      "8/C": 28,
+      "2/A": 14,
+      "1/D": 42
+    }
+  },
+  "12381": {
+    "bedroom_name": "1房",
+    "min_area": 351,
+    "max_area": 377,
+    "trans_cnt": 7,
+    "block_flat_dist": {
+      "9/C": 32,
+      "1/F": 8
+    }
+  },
+  "12243": {
+    "bedroom_name": "1房",
+    "min_area": 357,
+    "max_area": 358,
+    "trans_cnt": 12,
+    "block_flat_dist": {
+      "2/B": 50
+    }
+  },
+  "12377": {
+    "bedroom_name": "1房",
+    "min_area": 371,
+    "max_area": 372,
+    "trans_cnt": 20,
+    "block_flat_dist": {
+      "8/A": 42,
+      "1/F": 28
+    }
+  },
+  "12379": {
+    "bedroom_name": "1房",
+    "min_area": 372,
+    "max_area": 372,
+    "trans_cnt": 9,
+    "block_flat_dist": {
+      "1/G": 40
+    }
+  },
+  "12448": {
+    "bedroom_name": "3房",
+    "min_area": 632,
+    "max_area": 632,
+    "trans_cnt": 17,
+    "block_flat_dist": {
+      "9/E": 50
+    }
+  },
+  "12513": {
+    "bedroom_name": "4房或以上",
+    "min_area": 948,
+    "max_area": 964,
+    "trans_cnt": 7,
+    "block_flat_dist": {
+      "9/A": 40
+    }
+  },
+  "12234": {
+    "bedroom_name": "1房",
+    "min_area": 325,
+    "max_area": 350,
+    "trans_cnt": 13,
+    "block_flat_dist": {
+      "9/D": 40
+    }
+  },
+  "12375": {
+    "bedroom_name": "1房",
+    "min_area": 358,
+    "max_area": 363,
+    "trans_cnt": 12,
+    "block_flat_dist": {
+      "7/E": 4,
+      "5/B": 4,
+      "5/E": 12,
+      "3/G": 16,
+      "6/B": 4
+    }
+  },
+  "12402": {
+    "bedroom_name": "2房",
+    "min_area": 446,
+    "max_area": 472,
+    "trans_cnt": 11,
+    "block_flat_dist": {
+      "6/A": 6,
+      "5/C": 6,
+      "2/D": 3,
+      "7/C": 12,
+      "3/A": 3
+    }
+  },
+  "12395": {
+    "bedroom_name": "2房",
+    "min_area": 455,
+    "max_area": 455,
+    "trans_cnt": 10,
+    "block_flat_dist": {
+      "2/C": 50
+    }
+  },
+  "12413": {
+    "bedroom_name": "2房",
+    "min_area": 475,
+    "max_area": 480,
+    "trans_cnt": 5,
+    "block_flat_dist": {
+      "3/H": 6,
+      "5/D": 3,
+      "7/D": 9,
+      "6/H": 12
+    }
+  },
+  "12443": {
+    "bedroom_name": "2房",
+    "min_area": 480,
+    "max_area": 507,
+    "trans_cnt": 18,
+    "block_flat_dist": {
+      "1/B": 44,
+      "2/E": 22,
+      "1/A": 44
+    }
+  },
+  "12451": {
+    "bedroom_name": "3房",
+    "min_area": 638,
+    "max_area": 679,
+    "trans_cnt": 6,
+    "block_flat_dist": {
+      "1/C": 40
+    }
+  },
+  "12229": {
+    "bedroom_name": "1房",
+    "min_area": 334,
+    "max_area": 337,
+    "trans_cnt": 3,
+    "block_flat_dist": {
+      "6/B": 2,
+      "3/C": 2,
+      "3/B": 2,
+      "6/C": 2,
+      "5/B": 1
+    }
+  },
+  "12417": {
+    "bedroom_name": "2房",
+    "min_area": 486,
+    "max_area": 486,
+    "trans_cnt": 12,
+    "block_flat_dist": {
+      "2/D": 30
+    }
+  },
+  "12447": {
+    "bedroom_name": "3房",
+    "min_area": 605,
+    "max_area": 605,
+    "trans_cnt": 11,
+    "block_flat_dist": {
+      "9/F": 40
+    }
+  },
+  "12498": {
+    "bedroom_name": "3房",
+    "min_area": 685,
+    "max_area": 726,
+    "trans_cnt": 11,
+    "block_flat_dist": {
+      "5/A": 8,
+      "5/F": 8,
+      "6/D": 4,
+      "7/A": 4,
+      "6/E": 4,
+      "3/E": 4,
+      "3/D": 4,
+      "7/F": 4
+    }
+  },
+  "12503": {
+    "bedroom_name": "3房",
+    "min_area": 793,
+    "max_area": 793,
+    "trans_cnt": 11,
+    "block_flat_dist": {
+      "8/F": 30
+    }
+  },
+  "12504": {
+    "bedroom_name": "3房",
+    "min_area": 797,
+    "max_area": 797,
+    "trans_cnt": 10,
+    "block_flat_dist": {
+      "8/D": 30
+    }
+  },
+  "12516": {
+    "bedroom_name": "3房",
+    "min_area": 1216,
+    "max_area": 1225,
+    "trans_cnt": 1,
+    "block_flat_dist": {
+      "3/A": 2,
+      "3/B": 2
+    }
+  }
+}

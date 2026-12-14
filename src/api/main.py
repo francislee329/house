@@ -1,21 +1,30 @@
 import sys
 import os
+import json
+import re
+import logging
+
+import httpx
+from bs4 import BeautifulSoup
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from fastapi import FastAPI, Query, Depends
+from fastapi import FastAPI, Query, Depends, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from sqlalchemy import func, desc
 from sqlalchemy.orm import Session
 from datetime import datetime, timedelta
 from contextlib import asynccontextmanager
 
 from database.db import SessionLocal, init_db
-from database.models import Estate, Listing, Transaction, PriceHistory
+from database.models import Estate, Listing, Transaction, PriceHistory, FloorPlan, PropertyIndex, NewProperty, NewPropertyPriceList, NewPropertyTransaction
 from analysis.scoring import compute_value_score
 from analysis.location import load_estates_metadata
 from analysis.developers import DEVELOPERS, RATING_COLORS
 from analysis.school_nets import get_school_net_info
+
+logger = logging.getLogger(__name__)
 
 MORTGAGE_RATE = 0.035
 LTV_RATIO = 0.7
@@ -217,7 +226,7 @@ def _estate_to_dict(e: Estate) -> dict:
         "facilities": eval(e.facilities) if e.facilities else [],
         "unit_layouts": eval(e.unit_layouts) if e.unit_layouts else [],
         "phases": e.phases,
-        "is_group": meta.get("is_group", False),
+        "is_group": meta.get("is_group", meta.get("type") == "group"),
         "member_estates": meta.get("member_estates", []),
         "pros": meta.get("pros", []),
         "cons": meta.get("cons", []),
@@ -226,8 +235,8 @@ def _estate_to_dict(e: Estate) -> dict:
     }
 
 
-def _listing_to_dict(l: Listing, value_score: float = 0) -> dict:
-    return {
+def _listing_to_dict(l: Listing, value_score: float = 0, floor_plan: FloorPlan = None) -> dict:
+    d = {
         "id": l.id,
         "estate_id": l.estate_id,
         "phase": l.phase,
@@ -244,6 +253,19 @@ def _listing_to_dict(l: Listing, value_score: float = 0) -> dict:
         "listed_date": l.listed_date,
         "value_score": value_score,
     }
+    if floor_plan:
+        d["overall_orientation"] = floor_plan.overall_orientation or "unknown"
+        rooms = []
+        if floor_plan.rooms:
+            try:
+                rooms = json.loads(floor_plan.rooms) if isinstance(floor_plan.rooms, str) else floor_plan.rooms
+            except (json.JSONDecodeError, TypeError):
+                pass
+        d["room_windows"] = rooms
+    else:
+        d["overall_orientation"] = "unknown"
+        d["room_windows"] = []
+    return d
 
 
 @app.get("/api/estates")
@@ -265,6 +287,9 @@ def list_estates(db: Session = Depends(get_db)):
             Transaction.estate_id == e.id,
             Transaction.date >= three_months_ago,
         ).all()
+        # Filter outliers: PSF below 60% of estate average
+        if e.avg_price_per_sqft > 0:
+            txns = [t for t in txns if t.price_per_sqft and t.price_per_sqft >= e.avg_price_per_sqft * 0.6]
         d["price_range"] = _compute_price_stats(txns)
 
         results.append(d)
@@ -287,6 +312,15 @@ def get_estate(estate_id: int, db: Session = Depends(get_db)):
             Transaction.estate_id.in_(member_ids),
             Transaction.date >= three_months_ago,
         ).all()
+        # Filter outliers per member estate
+        member_estates = {e.id: e for e in db.query(Estate).filter(Estate.id.in_(member_ids)).all()}
+        filtered_txns = []
+        for t in all_txns:
+            me = member_estates.get(t.estate_id)
+            if me and me.avg_price_per_sqft > 0 and t.price_per_sqft and t.price_per_sqft < me.avg_price_per_sqft * 0.6:
+                continue
+            filtered_txns.append(t)
+        all_txns = filtered_txns
         all_history = db.query(PriceHistory).filter(PriceHistory.estate_id.in_(member_ids))\
             .order_by(PriceHistory.month).all()
 
@@ -322,10 +356,18 @@ def get_estate(estate_id: int, db: Session = Depends(get_db)):
         d["members"] = members
     else:
         listings = db.query(Listing).filter(Listing.estate_id == estate_id).all()
-        # Calculate price_range from transactions (since listings table may be empty)
+        # Calculate price_range from transactions, filtering outliers
         txns = db.query(Transaction).filter(Transaction.estate_id == estate_id).all()
-        prices = [t.price_per_sqft for t in txns if t.price_per_sqft]
-        d["price_range"] = {"min": min(prices) if prices else 0, "max": max(prices) if prices else 0}
+        estate = db.query(Estate).filter(Estate.id == estate_id).first()
+        estate_avg = estate.avg_price_per_sqft if estate else 0
+        prices = [t.price_per_sqft for t in txns if t.price_per_sqft and t.price_per_sqft > 0]
+        if prices and estate_avg > 0:
+            filtered = [p for p in prices if p >= estate_avg * 0.6]
+            if not filtered:
+                filtered = prices
+            d["price_range"] = {"min": min(filtered), "max": max(filtered)}
+        else:
+            d["price_range"] = {"min": min(prices) if prices else 0, "max": max(prices) if prices else 0}
 
         history = db.query(PriceHistory).filter(PriceHistory.estate_id == estate_id)\
             .order_by(PriceHistory.month).all()
@@ -364,7 +406,13 @@ def list_listings(
     for l in all_listings:
         estate = db.query(Estate).filter(Estate.id == l.estate_id).first()
         score = _compute_score(db, l, estate) if estate else 0
-        d = _listing_to_dict(l, score.total if hasattr(score, 'total') else score)
+        # Fetch floor plan for room window facing data
+        floor_plan = db.query(FloorPlan).filter(
+            FloorPlan.estate_id == l.estate_id,
+            FloorPlan.block == l.block,
+            FloorPlan.flat == l.flat,
+        ).first()
+        d = _listing_to_dict(l, score.total if hasattr(score, 'total') else score, floor_plan)
         d["estate_name"] = estate.name if estate else ""
         results.append(d)
 
@@ -407,6 +455,18 @@ def ranking(
         if not estate:
             continue
         score = _compute_score(db, l, estate)
+        # Fetch floor plan for room window facing data
+        floor_plan = db.query(FloorPlan).filter(
+            FloorPlan.estate_id == l.estate_id,
+            FloorPlan.block == l.block,
+            FloorPlan.flat == l.flat,
+        ).first()
+        rooms_data = []
+        if floor_plan and floor_plan.rooms:
+            try:
+                rooms_data = json.loads(floor_plan.rooms) if isinstance(floor_plan.rooms, str) else floor_plan.rooms
+            except (json.JSONDecodeError, TypeError):
+                pass
         results.append({
             "listing_id": l.id,
             "estate_name": estate.name,
@@ -416,6 +476,8 @@ def ranking(
             "price": l.price,
             "price_per_sqft": l.price_per_sqft,
             "value_score": score.total,
+            "overall_orientation": floor_plan.overall_orientation if floor_plan else "unknown",
+            "room_windows": rooms_data,
             "score_breakdown": {
                 "price_vs_historical": score.price_vs_historical,
                 "price_vs_peers": score.price_vs_peers,
@@ -432,8 +494,13 @@ def ranking(
 
 @app.get("/api/transactions")
 def list_transactions(estate_id: int = Query(...), limit: int = Query(50, le=200), db: Session = Depends(get_db)):
+    estate = db.query(Estate).filter(Estate.id == estate_id).first()
+    estate_avg = estate.avg_price_per_sqft if estate else 0
     txns = db.query(Transaction).filter(Transaction.estate_id == estate_id)\
-        .order_by(desc(Transaction.date)).limit(limit).all()
+        .order_by(desc(Transaction.date)).limit(limit * 3).all()  # fetch extra to account for filtering
+    # Filter outliers: PSF below 60% of estate average
+    if estate_avg > 0:
+        txns = [t for t in txns if t.price_per_sqft and t.price_per_sqft >= estate_avg * 0.6]
     return {
         "transactions": [
             {
@@ -448,7 +515,7 @@ def list_transactions(estate_id: int = Query(...), limit: int = Query(50, le=200
                 "price_per_sqft": t.price_per_sqft,
                 "source": t.source,
             }
-            for t in txns
+            for t in txns[:limit]
         ]
     }
 
@@ -471,6 +538,11 @@ def transactions_by_room_estate(estate_id: int, db: Session = Depends(get_db)):
     else:
         txns = db.query(Transaction).filter(Transaction.estate_id == estate_id)\
             .order_by(desc(Transaction.date)).all()
+
+    # Filter outliers: PSF below 60% of estate average
+    estate_avg = estate.avg_price_per_sqft if estate else 0
+    if estate_avg > 0:
+        txns = [t for t in txns if t.price_per_sqft and t.price_per_sqft >= estate_avg * 0.6]
 
     room_groups = defaultdict(list)
     for t in txns:
@@ -529,6 +601,18 @@ def transactions_by_room(db: Session = Depends(get_db)):
 
     txns = db.query(Transaction).order_by(desc(Transaction.date)).all()
 
+    # Load estate averages for outlier filtering
+    estate_avgs = {e.id: e.avg_price_per_sqft for e in db.query(Estate).all()}
+
+    # Filter outliers per estate
+    filtered_txns = []
+    for t in txns:
+        avg = estate_avgs.get(t.estate_id, 0)
+        if avg > 0 and t.price_per_sqft and t.price_per_sqft < avg * 0.6:
+            continue
+        filtered_txns.append(t)
+    txns = filtered_txns
+
     room_groups = defaultdict(list)
     for t in txns:
         rooms = t.rooms or ""
@@ -584,7 +668,7 @@ def transactions_by_room(db: Session = Depends(get_db)):
 
 @app.get("/api/chart/{estate_id}")
 def chart_data(estate_id: int, period: str = Query("3y"), db: Session = Depends(get_db)):
-    months_map = {"1y": 12, "3y": 36, "5y": 60, "all": 999}
+    months_map = {"3m": 3, "1y": 12, "3y": 36, "5y": 60, "all": 999}
     months = months_map.get(period, 36)
     cutoff = (datetime.now() - timedelta(days=months * 30)).strftime("%Y-%m")
     history = db.query(PriceHistory).filter(
@@ -592,11 +676,70 @@ def chart_data(estate_id: int, period: str = Query("3y"), db: Session = Depends(
         PriceHistory.month >= cutoff,
     ).order_by(PriceHistory.month).all()
     estate = db.query(Estate).filter(Estate.id == estate_id).first()
+
+    txns = db.query(Transaction).filter(
+        Transaction.estate_id == estate_id,
+        Transaction.date >= cutoff,
+        Transaction.rooms.in_(["1房", "2房", "3房"]),
+    ).all()
+    room_monthly: dict = {}
+    for t in txns:
+        month = t.date[:7]
+        if month not in room_monthly:
+            room_monthly[month] = {"1房": [], "2房": [], "3房": []}
+        if t.rooms in room_monthly[month]:
+            room_monthly[month][t.rooms].append(t.price_per_sqft)
+
+    room_map: dict = {}
+    for room_type in ["1房", "2房", "3房"]:
+        room_map[room_type] = {}
+        for month, prices in room_monthly.items():
+            if prices[room_type]:
+                room_map[room_type][month] = round(sum(prices[room_type]) / len(prices[room_type]))
+
+    data = []
+    for h in history:
+        row: dict = {"month": h.month, "avg_price_per_sqft": h.avg_price_per_sqft, "volume": h.volume}
+        for room_type in ["1房", "2房", "3房"]:
+            row[f"avg_psf_{room_type}"] = room_map.get(room_type, {}).get(h.month)
+        data.append(row)
+
     return {
         "estate_name": estate.name if estate else "",
         "period": period,
-        "data": [{"month": h.month, "avg_price_per_sqft": h.avg_price_per_sqft, "volume": h.volume} for h in history],
+        "data": data,
     }
+
+
+@app.get("/api/chart-by-room/{estate_id}")
+def chart_data_by_room(estate_id: int, period: str = Query("3y"), db: Session = Depends(get_db)):
+    months_map = {"3m": 3, "1y": 12, "3y": 36, "5y": 60, "all": 999}
+    months = months_map.get(period, 36)
+    cutoff = (datetime.now() - timedelta(days=months * 30)).strftime("%Y-%m")
+
+    txns = db.query(Transaction).filter(
+        Transaction.estate_id == estate_id,
+        Transaction.date >= cutoff,
+        Transaction.rooms.in_(["1房", "2房", "3房"]),
+    ).all()
+
+    monthly = {}
+    for t in txns:
+        month = t.date[:7]
+        if month not in monthly:
+            monthly[month] = {"1房": [], "2房": [], "3房": []}
+        if t.rooms in monthly[month]:
+            monthly[month][t.rooms].append(t.price_per_sqft)
+
+    data = []
+    for month in sorted(monthly.keys()):
+        row = {"month": month}
+        for room_type in ["1房", "2房", "3房"]:
+            prices = monthly[month][room_type]
+            row[f"avg_psf_{room_type}"] = round(sum(prices) / len(prices)) if prices else None
+        data.append(row)
+
+    return {"estate_id": estate_id, "period": period, "data": data}
 
 
 @app.get("/api/investment-analysis/{estate_id}")
@@ -681,6 +824,545 @@ def compare(ids: str = Query(...), db: Session = Depends(get_db)):
             "developer_info": DEVELOPERS.get(estate.developer if estate else "Unknown", DEVELOPERS["Unknown"]),
         })
     return {"listings": results}
+
+
+@app.get("/api/floor-plans/{estate_id}")
+def get_floor_plans(estate_id: int, db: Session = Depends(get_db)):
+    """Get floor plan analysis results for an estate."""
+    from src.database.models import FloorPlan
+    
+    plans = db.query(FloorPlan).filter(FloorPlan.estate_id == estate_id).all()
+    results = []
+    for p in plans:
+        rooms_list = []
+        if p.rooms:
+            try:
+                import json as _j
+                rooms_list = _j.loads(p.rooms)
+            except Exception:
+                rooms_list = []
+        # Compute image_url from image_path
+        image_url = None
+        if p.image_path:
+            import os as _os
+            fname = _os.path.basename(p.image_path)
+            image_url = f"/api/floor-plans/image/{fname}"
+        results.append({
+            "id": p.id,
+            "estate_id": p.estate_id,
+            "block": p.block,
+            "flat": p.flat,
+            "image_path": p.image_path,
+            "image_url": image_url,
+            "compass_found": p.compass_found,
+            "compass_direction": p.compass_direction,
+            "rooms": rooms_list,
+            "room_details": json.loads(p.room_details) if p.room_details else None,
+            "overall_orientation": p.overall_orientation,
+            "lighting_advice": p.lighting_advice,
+            "analyzed_at": str(p.analyzed_at) if p.analyzed_at else None,
+            "min_area": p.min_area,
+            "max_area": p.max_area,
+            "bedroom_category": p.bedroom_category,
+            "matched_centanet_type": p.matched_centanet_type,
+        })
+    return {"floor_plans": results}
+
+
+@app.get("/api/floor-plans/image/{filename}")
+def serve_floor_plan_image(filename: str):
+    """Serve a floor plan image file."""
+    import os
+    base_dir = os.path.join(os.path.dirname(__file__), "..", "..", "data", "floor_plans")
+    file_path = os.path.normpath(os.path.join(base_dir, filename))
+    # Security: ensure the resolved path is within the floor_plans directory
+    if not file_path.startswith(os.path.normpath(base_dir)):
+        return {"error": "Invalid path"}
+    if not os.path.isfile(file_path):
+        return {"error": "File not found"}
+    ext = os.path.splitext(filename)[1].lower()
+    media_types = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".gif": "image/gif"}
+    return FileResponse(file_path, media_type=media_types.get(ext, "application/octet-stream"))
+
+
+@app.post("/api/floor-plans/analyze")
+async def analyze_floor_plan(
+    estate_id: int = Query(...),
+    block: str = Query(...),
+    flat: str = Query(...),
+    image_url: str = Query(...),
+    db: Session = Depends(get_db)
+):
+    """Analyze a floor plan image and store results."""
+    import base64
+    import io
+    import re
+    import time
+    from PIL import Image
+    from src.database.models import FloorPlan
+    
+    # Download image
+    try:
+        resp = httpx.get(image_url, timeout=30, follow_redirects=True)
+        resp.raise_for_status()
+    except Exception as e:
+        return {"error": f"Failed to download image: {str(e)}"}
+    
+    # Compress image for Ollama
+    try:
+        img = Image.open(io.BytesIO(resp.content))
+        img.thumbnail((600, 600), Image.LANCZOS)
+        if img.mode == 'RGBA':
+            img = img.convert('RGB')
+        buf = io.BytesIO()
+        img.save(buf, format='JPEG', quality=75)
+        image_b64 = base64.b64encode(buf.getvalue()).decode()
+    except Exception as e:
+        return {"error": f"Failed to process image: {str(e)}"}
+    
+    # Analyze with Ollama (simple prompt that works with LLaVA 7B)
+    prompt = """This is a Hong Kong apartment floor plan.
+
+Return ONLY a JSON object, no markdown fences:
+{"facing": "南", "rooms": ["客廳", "主人房", "睡房", "廚房", "廁所"], "has_balcony": true}"""
+    
+    payload = {
+        "model": "llava:7b",
+        "prompt": prompt,
+        "images": [image_b64],
+        "stream": True,
+        "options": {"temperature": 0.0, "num_predict": 200}
+    }
+    
+    t0 = time.time()
+    try:
+        resp = httpx.post(f"{OLLAMA_URL}/api/generate", json=payload, timeout=600)
+        resp.raise_for_status()
+        
+        # Parse streaming response
+        result = ""
+        for line in resp.text.strip().split("\n"):
+            if not line:
+                continue
+            try:
+                data = json.loads(line)
+                if not data.get("done"):
+                    result += data.get("response", "")
+            except json.JSONDecodeError:
+                continue
+        
+        # Strip markdown fences
+        clean = result.strip()
+        if clean.startswith("```"):
+            clean = re.sub(r'^```\w*\n?', '', clean)
+            clean = re.sub(r'\n?```$', '', clean)
+        
+        analysis = json.loads(clean.strip())
+        
+        # Normalize to our schema
+        analysis = {
+            "compass_found": True,
+            "compass_direction": analysis.get("facing", ""),
+            "rooms": analysis.get("rooms", []),
+            "has_balcony": analysis.get("has_balcony", False),
+            "overall_orientation": analysis.get("facing", ""),
+        }
+    except Exception as e:
+        return {"error": f"Analysis failed: {str(e)}"}
+    
+    from datetime import datetime
+    # Store in database
+    existing = db.query(FloorPlan).filter(
+        FloorPlan.estate_id == estate_id,
+        FloorPlan.block == block,
+        FloorPlan.flat == flat,
+    ).first()
+    
+    if existing:
+        existing.image_path = image_url
+        existing.compass_direction = analysis.get("compass_direction", "")
+        existing.rooms = json.dumps(analysis.get("rooms", []))
+        existing.overall_orientation = analysis.get("overall_orientation", "")
+        existing.compass_found = analysis.get("compass_found", False)
+        existing.analyzed_at = datetime.now()
+    else:
+        db.add(FloorPlan(
+            estate_id=estate_id,
+            block=block,
+            flat=flat,
+            image_path=image_url,
+            compass_direction=analysis.get("compass_direction", ""),
+            rooms=json.dumps(analysis.get("rooms", [])),
+            overall_orientation=analysis.get("overall_orientation", ""),
+            compass_found=analysis.get("compass_found", False),
+            analyzed_at=datetime.now(),
+        ))
+    
+    db.commit()
+    
+    return {"success": True, "analysis": analysis}
+
+
+# ── Segmentation endpoints ──────────────────────────────────────────────────
+
+from pathlib import Path as _Path
+
+FLOOR_PLANS_DIR = _Path(__file__).parent.parent.parent / "data" / "floor_plans"
+SEGMENTATION_WEIGHTS = _Path(__file__).parent.parent.parent / "weights" / "best.safetensors"
+
+
+@app.post("/api/segment")
+async def segment_floor_plan(
+    floor_plan_id: int | None = None,
+    file: UploadFile | None = None,
+    db: Session = Depends(get_db),
+):
+    """Segment a floor plan image into wall/door/window polygons.
+
+    Accepts either:
+    - floor_plan_id: segment an existing floor plan from the database
+    - file: upload a new image file directly
+    """
+    import json as _json
+    import tempfile
+
+    # Determine the image path
+    image_path = None
+    if floor_plan_id is not None:
+        fp = db.query(FloorPlan).filter(FloorPlan.id == floor_plan_id).first()
+        if not fp:
+            return {"error": f"Floor plan {floor_plan_id} not found"}
+        image_path = _Path(fp.image_path) if fp.image_path else None
+        if not image_path or not image_path.exists():
+            return {"error": "Floor plan image not found on disk"}
+    elif file is not None:
+        # Save uploaded file to temp location
+        suffix = _Path(file.filename).suffix if file.filename else ".png"
+        tmp = tempfile.NamedTemporaryFile(delete=False, suffix=suffix)
+        content = await file.read()
+        tmp.write(content)
+        tmp.close()
+        image_path = _Path(tmp.name)
+    else:
+        return {"error": "Provide floor_plan_id or upload a file"}
+
+    # Check if weights exist
+    if not SEGMENTATION_WEIGHTS.exists():
+        return {
+            "error": "Segmentation model weights not found",
+            "weights_path": str(SEGMENTATION_WEIGHTS),
+            "hint": "Download from HuggingFace: curl -L -o weights/best.safetensors https://huggingface.co/Yytsi/floorplan-to-3d-walls/resolve/main/best.safetensors",
+        }
+
+    # Run segmentation
+    try:
+        from src.segmentation.predict import SegmentPredictor
+
+        predictor = SegmentPredictor(
+            weights_path=SEGMENTATION_WEIGHTS,
+            device="cpu",
+        )
+        result = predictor.extract(image_path)
+    except ImportError as e:
+        return {"error": f"Segmentation dependencies not installed: {e}"}
+    except Exception as e:
+        return {"error": f"Segmentation failed: {str(e)}"}
+
+    # Save result to database if floor_plan_id was provided
+    if floor_plan_id is not None:
+        fp = db.query(FloorPlan).filter(FloorPlan.id == floor_plan_id).first()
+        if fp:
+            fp.segmentation_result = _json.dumps(result, ensure_ascii=False)
+            fp.segmentation_model = "resnet34-unet"
+            fp.segmented_at = datetime.now().isoformat()
+            db.commit()
+
+    # Cleanup temp file
+    if file is not None and image_path.exists():
+        image_path.unlink(missing_ok=True)
+
+    return {
+        "success": True,
+        "floor_plan_id": floor_plan_id,
+        "canvas_size": result["canvas_size"],
+        "content_rect": result["content_rect"],
+        "polygons": result["polygons"],
+        "class_counts": {k: len(v) for k, v in result["polygons"].items()},
+    }
+
+
+@app.get("/api/segment/{floor_plan_id}")
+async def get_segmentation_result(
+    floor_plan_id: int,
+    db: Session = Depends(get_db),
+):
+    """Get cached segmentation result for a floor plan."""
+    import json as _json
+
+    fp = db.query(FloorPlan).filter(FloorPlan.id == floor_plan_id).first()
+    if not fp:
+        return {"error": f"Floor plan {floor_plan_id} not found"}
+
+    if not fp.segmentation_result:
+        return {"error": "No segmentation result available. Run POST /api/segment first."}
+
+    result = _json.loads(fp.segmentation_result)
+    return {
+        "floor_plan_id": floor_plan_id,
+        "model": fp.segmentation_model,
+        "segmented_at": fp.segmented_at,
+        "canvas_size": result["canvas_size"],
+        "content_rect": result["content_rect"],
+        "polygons": result["polygons"],
+        "class_counts": {k: len(v) for k, v in result["polygons"].items()},
+    }
+
+
+def _scrape_district_peer_estates(district_cn: str) -> list[dict]:
+    """Scrape top 3 estates by avg PSF from Centanet listing page for a district."""
+    from urllib.parse import quote
+    
+    _HEADERS = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+        "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
+    }
+    
+    DISTRICT_URL_MAP = {
+        "紅磡": "紅磡", "旺角": "旺角", "油麻地": "油麻地",
+        "西南九龍": "西南九龍", "石硤尾": "石硤尾", "柴灣": "柴灣",
+        "古洞北": "古洞北", "錦田北": "錦田北", "將軍澳": "將軍澳",
+        "九龍": "九龍", "沙田": "沙田", "屯門": "屯門",
+    }
+    
+    district_slug = DISTRICT_URL_MAP.get(district_cn, district_cn)
+    url = f"https://hk.centanet.com/findproperty/list/buy/{quote(district_slug)}"
+    
+    try:
+        resp = httpx.get(url, headers=_HEADERS, timeout=20, follow_redirects=True)
+        if resp.status_code != 200:
+            return []
+        soup = BeautifulSoup(resp.text, "html.parser")
+        
+        # Each listing card is an <a class="property-text">
+        cards = soup.select("a.property-text")
+        estate_psf: dict[str, list[int]] = {}
+        
+        for card in cards:
+            # Get PSF from .area-price element
+            psf_el = card.select_one(".area-price")
+            if not psf_el:
+                continue
+            psf_text = psf_el.get_text()
+            psf_match = re.search(r"@\s*\$([\d,]+)", psf_text)
+            if not psf_match:
+                continue
+            psf = int(psf_match.group(1).replace(",", ""))
+            
+            # Get estate name: text after last "到價提示", before block/floor info
+            card_text = card.get_text(" ", strip=True)
+            after_prompt = card_text.split("到價提示")[-1] if "到價提示" in card_text else card_text
+            
+            # Estate name: Chinese name before block/floor/room info
+            name_match = re.match(
+                r"\s*([^\s]{2,15}(?:\s[^\s]{1,10}){0,2}?)\s+(?:高層|低層|中層|平台|\d+[座棟室]|\d+樓|有寵)",
+                after_prompt,
+            )
+            if not name_match:
+                name_match = re.match(r"\s*([^\s]{2,15})\s+(?:紅磡|九龍|香港)", after_prompt)
+            if name_match:
+                name = name_match.group(1).strip()
+                estate_psf.setdefault(name, []).append(psf)
+        
+        # Compute avg PSF per estate, sort descending, take top 3
+        results = []
+        for name, psfs in sorted(estate_psf.items(), key=lambda x: -sum(x[1]) / len(x[1])):
+            avg = round(sum(psfs) / len(psfs))
+            results.append({"name": name, "avg_price_per_sqft": avg})
+            if len(results) >= 3:
+                break
+        
+        return results
+    except Exception as e:
+        logger.debug(f"Failed to scrape peer estates for {district_cn}: {e}")
+        return []
+
+
+@app.get("/api/property-index")
+async def get_property_index(
+    index_type: str = Query(None, description="CCL or CCI"),
+    region: str = Query(None, description="overall, hong_kong, kowloon, nt_east, nt_west"),
+    unit_size: str = Query(None, description="all, large, medium_small"),
+    months: int = Query(12, description="Number of months to return"),
+    db: Session = Depends(get_db),
+):
+    """Return property price index history (CCL/CCI)."""
+    query = db.query(PropertyIndex)
+    if index_type:
+        query = query.filter(PropertyIndex.index_type == index_type.upper())
+    if region:
+        query = query.filter(PropertyIndex.region == region)
+    if unit_size:
+        query = query.filter(PropertyIndex.unit_size == unit_size)
+    
+    records = query.order_by(PropertyIndex.date.desc()).limit(months * 20).all()
+    
+    return [
+        {
+            "date": r.date,
+            "index_type": r.index_type,
+            "value": r.value,
+            "change_week_pct": r.change_week_pct,
+            "change_month_pct": r.change_month_pct,
+            "region": r.region,
+            "unit_size": r.unit_size,
+        }
+        for r in reversed(records)
+    ]
+
+
+@app.get("/api/property-index/latest")
+async def get_property_index_latest(
+    db: Session = Depends(get_db),
+):
+    """Return latest CCL and CCI values."""
+    results = {}
+    for index_type in ["CCL", "CCI"]:
+        latest = (
+            db.query(PropertyIndex)
+            .filter(
+                PropertyIndex.index_type == index_type,
+                PropertyIndex.region == "overall",
+                PropertyIndex.unit_size == "all",
+            )
+            .order_by(PropertyIndex.date.desc())
+            .first()
+        )
+        if latest:
+            results[index_type] = {
+                "date": latest.date,
+                "value": latest.value,
+                "change_week_pct": latest.change_week_pct,
+                "change_month_pct": latest.change_month_pct,
+            }
+    return results
+
+
+@app.get("/api/new-properties")
+async def get_new_properties(
+    district: str = Query(None, description="Filter by district"),
+    status: str = Query(None, description="Filter by status (出售中, 即將發售, 已售罄)"),
+    db: Session = Depends(get_db),
+):
+    """Return new property listings (一手樓)."""
+    query = db.query(NewProperty)
+    if district:
+        query = query.filter(NewProperty.district.contains(district))
+    if status:
+        query = query.filter(NewProperty.status == status)
+    
+    properties = query.order_by(NewProperty.first_sale_date.asc().nullslast()).all()
+    
+    return [
+        {
+            "id": p.id,
+            "name": p.name,
+            "district": p.district,
+            "developer": p.developer,
+            "status": p.status,
+            "first_sale_date": p.first_sale_date,
+            "first_price_list_date": p.first_price_list_date if hasattr(p, "first_price_list_date") else None,
+            "estimated_completion": p.estimated_completion,
+            "starting_price": p.starting_price,
+            "price_per_sqft": p.price_per_sqft,
+            "price_per_sqft_2room": p.price_per_sqft_2room,
+            "unit_count": p.unit_count,
+            "property_url": p.property_url,
+            "peer_estates": p.peer_estates or [],
+        }
+        for p in properties
+    ]
+
+
+@app.get("/api/new-properties/{property_id}/price-lists")
+async def get_new_property_price_lists(
+    property_id: int,
+    db: Session = Depends(get_db),
+):
+    """Return price list history for a new property."""
+    lists = (
+        db.query(NewPropertyPriceList)
+        .filter(NewPropertyPriceList.property_id == property_id)
+        .order_by(NewPropertyPriceList.date.desc())
+        .all()
+    )
+    return [
+        {
+            "id": pl.id,
+            "date": pl.date,
+            "number": pl.number,
+            "pdf_url": pl.pdf_url,
+        }
+        for pl in lists
+    ]
+
+
+@app.get("/api/new-properties/{property_id}/transactions")
+async def get_new_property_transactions(
+    property_id: int,
+    db: Session = Depends(get_db),
+):
+    """Return transaction history for a new property."""
+    txns = (
+        db.query(NewPropertyTransaction)
+        .filter(NewPropertyTransaction.property_id == property_id)
+        .order_by(NewPropertyTransaction.sale_date.desc())
+        .all()
+    )
+    return [
+        {
+            "id": tx.id,
+            "sale_date": tx.sale_date,
+            "address": tx.address,
+            "layout": tx.layout,
+            "price": tx.price,
+            "area_sqft": tx.area_sqft,
+            "price_per_sqft": tx.price_per_sqft,
+        }
+        for tx in txns
+    ]
+
+
+@app.post("/api/seed/property-index")
+async def seed_property_index(db: Session = Depends(get_db)):
+    """Scrape and seed property index data from Centaline."""
+    from scrapers.centadata import scrape_ccl_index, scrape_cci_index
+    
+    all_records = scrape_ccl_index() + scrape_cci_index()
+    added = 0
+    for record in all_records:
+        existing = (
+            db.query(PropertyIndex)
+            .filter(
+                PropertyIndex.date == record["date"],
+                PropertyIndex.index_type == record["index_type"],
+                PropertyIndex.region == record["region"],
+                PropertyIndex.unit_size == record["unit_size"],
+            )
+            .first()
+        )
+        if not existing:
+            db.add(PropertyIndex(**record))
+            added += 1
+    db.commit()
+    return {"added": added, "total": len(all_records)}
+
+
+@app.post("/api/seed/new-properties")
+async def seed_new_properties(db: Session = Depends(get_db)):
+    """Scrape and seed new property listings from Centaline."""
+    from scrapers.seed_data import seed_new_properties as _seed
+    added = _seed(db)
+    return {"added": added}
 
 
 if __name__ == "__main__":

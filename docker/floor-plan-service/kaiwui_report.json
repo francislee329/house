@@ -1,0 +1,466 @@
+{
+  "estate": "嘉匯",
+  "estate_28hse_slug": "嘉匯-22114",
+  "analyzed_at": "2026-08-29 23:47:23",
+  "total": 32,
+  "successful": 32,
+  "summary": {
+    "directions": {
+      "南": 32
+    },
+    "room_patterns": {
+      "主人房, 客廳, 廁所, 廚房, 睡房": 32
+    },
+    "balcony_count": 32
+  },
+  "results": [
+    {
+      "name": "1座 1樓 平面圖",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150550265422_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-1座 2-36樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150555227967_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-1座 37樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150559937486_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-1座 37樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150603282615_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-2座 1樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150607836347_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-2座 2-36樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150610271614_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-2座 37樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150614751738_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-2座 37樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150618761835_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-3座 1樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150622547543_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-3座 2-5樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150626866121_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-3座 6樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150630993511_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-3座 6樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150634217911_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-5座 1樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150637342578_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-5座 2-5樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150641368743_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-5座 6樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150645382392_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-5座 6樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150649791718_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-6座 1樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150652623426_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-6座 2-5樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150656278936_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-6座 6樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150700419188_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-6座 6樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150704462931_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-7座 1樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150707285689_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-7座 2-5樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150711236123_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-7座 6樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150715119134_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-7座 6樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150719831563_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-8座 1樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150722585391_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-8座 2-36樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150726577414_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-8座 37樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150730628274_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-8座 37樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150734161559_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-9座 1樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150738365734_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-9座 2-36樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150742773161_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-9座 37樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150746153433_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    },
+    {
+      "name": "嘉匯平面圖-9座 37樓 ",
+      "url": "https://i1.28hse.com/estate_data/82/22114/FLOOR/22114_20240220150750839252_large.jpg",
+      "success": true,
+      "facing": "南",
+      "rooms": [
+        "客廳",
+        "主人房",
+        "睡房",
+        "廚房",
+        "廁所"
+      ],
+      "has_balcony": true
+    }
+  ]
+}

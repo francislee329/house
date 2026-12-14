@@ -12,16 +12,49 @@
     "developer": "New World / Sino Land",
     "school_net": "40",
     "avg_price_per_sqft": 10777,
-    "facilities": ["shopping_centre", "garden", "playground"],
-    "unit_layouts": ["1房", "2房", "3房", "4房"],
+    "facilities": [
+      "shopping_centre",
+      "garden",
+      "playground"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
     "phases": 8,
     "rent_per_sqft": 30,
-    "lat": 22.3380,
-    "lng": 114.1350,
-    "pros": ["雙鐵路(荃灣線+屯馬線)", "間隔四正實用率高", "民生配套齊全", "毗鄰荔枝角公園", "全港第二大屋苑人口3.7萬"],
-    "cons": ["樓齡53年按揭有隱憂", "無住客會所", "部分頂層要行樓梯(鳳凰樓)", "第三期近焚化爐舊址", "部分座數較陰暗"],
-    "user_complaints": ["管理費偏高但保安一般", "樓與樓之間較近感覺焗促", "部分座數梯間昏暗", "大廈維修費持續上升", "夏天易有蟲鼠問題"],
-    "risk_factors": {"maintenance_cost": "high", "noise_level": "medium", "pest_risk": "medium", "elevator_reliability": "medium", "resale_difficulty": "low"}
+    "lat": 22.338,
+    "lng": 114.135,
+    "pros": [
+      "雙鐵路(荃灣線+屯馬線)",
+      "間隔四正實用率高",
+      "民生配套齊全",
+      "毗鄰荔枝角公園",
+      "全港第二大屋苑人口3.7萬"
+    ],
+    "cons": [
+      "樓齡53年按揭有隱憂",
+      "無住客會所",
+      "部分頂層要行樓梯(鳳凰樓)",
+      "第三期近焚化爐舊址",
+      "部分座數較陰暗"
+    ],
+    "user_complaints": [
+      "管理費偏高但保安一般",
+      "樓與樓之間較近感覺焗促",
+      "部分座數梯間昏暗",
+      "大廈維修費持續上升",
+      "夏天易有蟲鼠問題"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "high",
+      "noise_level": "medium",
+      "pest_risk": "medium",
+      "elevator_reliability": "medium",
+      "resale_difficulty": "low"
+    }
   },
   {
     "id": 2,
@@ -36,16 +69,49 @@
     "developer": "Swire Properties",
     "school_net": "14",
     "avg_price_per_sqft": 15500,
-    "facilities": ["swimming_pool", "garden", "playground", "shopping_centre"],
-    "unit_layouts": ["2房", "3房", "4房"],
+    "facilities": [
+      "swimming_pool",
+      "garden",
+      "playground",
+      "shopping_centre"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房",
+      "4房"
+    ],
     "phases": 12,
     "rent_per_sqft": 42,
-    "lat": 22.2860,
-    "lng": 114.2140,
-    "pros": ["港鐵太古站上蓋", "太古地產管理質素保證", "間隔方正實用率超八成", "附近甲級商廈租務需求穩定", "海景花園享無敵海景"],
-    "cons": ["無住客會所", "部分座數建於斜坡真實距離較遠", "翠湖臺近東區走廊噪音", "樓齡47年部分超40年", "管理費平但設施有限"],
-    "user_complaints": ["部分頂層單位無電梯直達", "金殿臺景觀被遮擋", "翠湖臺低層受車聲噪音", "大廈維修費用上升", "部分樓齡較高座數轉售困難"],
-    "risk_factors": {"maintenance_cost": "medium", "noise_level": "medium", "pest_risk": "low", "elevator_reliability": "medium", "resale_difficulty": "medium"}
+    "lat": 22.286,
+    "lng": 114.214,
+    "pros": [
+      "港鐵太古站上蓋",
+      "太古地產管理質素保證",
+      "間隔方正實用率超八成",
+      "附近甲級商廈租務需求穩定",
+      "海景花園享無敵海景"
+    ],
+    "cons": [
+      "無住客會所",
+      "部分座數建於斜坡真實距離較遠",
+      "翠湖臺近東區走廊噪音",
+      "樓齡47年部分超40年",
+      "管理費平但設施有限"
+    ],
+    "user_complaints": [
+      "部分頂層單位無電梯直達",
+      "金殿臺景觀被遮擋",
+      "翠湖臺低層受車聲噪音",
+      "大廈維修費用上升",
+      "部分樓齡較高座數轉售困難"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "medium",
+      "noise_level": "medium",
+      "pest_risk": "low",
+      "elevator_reliability": "medium",
+      "resale_difficulty": "medium"
+    }
   },
   {
     "id": 3,
@@ -60,16 +126,50 @@
     "developer": "Cheung Kong Holdings",
     "school_net": "91",
     "avg_price_per_sqft": 11500,
-    "facilities": ["swimming_pool", "gym", "playground", "shopping_centre", "sports_centre"],
-    "unit_layouts": ["2房", "3房"],
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "shopping_centre",
+      "sports_centre"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房"
+    ],
     "phases": 5,
     "rent_per_sqft": 32,
-    "lat": 22.3820,
-    "lng": 114.1890,
-    "pros": ["校網優勢(91區多Band1)", "間隔實用無窗台", "交通方便有巴士直達港九", "有城門河畔休憩空間", "民生商鋪齊全"],
-    "cons": ["樓齡41年轉售困難", "鎖車隊聞名行動快", "大廈維修費頻繁", "外賣配送困難", "部分單位漏水嚴重"],
-    "user_complaints": ["管理處只識鎖車", "夏天多曱甴老鼠", "電梯經常故障容量細", "維修費動輒幾萬", "私家喉管老化易爆", "大堂走廊殘舊"],
-    "risk_factors": {"maintenance_cost": "high", "noise_level": "low", "pest_risk": "high", "elevator_reliability": "low", "resale_difficulty": "high"}
+    "lat": 22.382,
+    "lng": 114.189,
+    "pros": [
+      "校網優勢(91區多Band1)",
+      "間隔實用無窗台",
+      "交通方便有巴士直達港九",
+      "有城門河畔休憩空間",
+      "民生商鋪齊全"
+    ],
+    "cons": [
+      "樓齡41年轉售困難",
+      "鎖車隊聞名行動快",
+      "大廈維修費頻繁",
+      "外賣配送困難",
+      "部分單位漏水嚴重"
+    ],
+    "user_complaints": [
+      "管理處只識鎖車",
+      "夏天多曱甴老鼠",
+      "電梯經常故障容量細",
+      "維修費動輒幾萬",
+      "私家喉管老化易爆",
+      "大堂走廊殘舊"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "high",
+      "noise_level": "low",
+      "pest_risk": "high",
+      "elevator_reliability": "low",
+      "resale_difficulty": "high"
+    }
   },
   {
     "id": 4,
@@ -84,16 +184,49 @@
     "developer": "Henderson Land",
     "school_net": "72",
     "avg_price_per_sqft": 8146,
-    "facilities": ["swimming_pool", "gym", "playground", "garden", "tennis_court"],
-    "unit_layouts": ["2房", "3房"],
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "garden",
+      "tennis_court"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房"
+    ],
     "phases": 7,
     "rent_per_sqft": 22,
-    "lat": 22.4450,
-    "lng": 113.9970,
-    "pros": ["全港最大屋苑15880伙", "樓齡較輕30年", "會所設施齊全", "呎價最平入場門檻低", "天水圍站上蓋交通方便"],
-    "cons": ["遠離市區交通時間長", "天水圍區負面標籤", "周邊就業機會少", "商場規模較細", "冬天風大較凍"],
-    "user_complaints": ["管理費持續上升", "部分單位望墳場", "區內配套不如市區", "部分期數近輕軌噪音", "轉售盤多競爭大"],
-    "risk_factors": {"maintenance_cost": "low", "noise_level": "low", "pest_risk": "low", "elevator_reliability": "high", "resale_difficulty": "medium"}
+    "lat": 22.445,
+    "lng": 113.997,
+    "pros": [
+      "全港最大屋苑15880伙",
+      "樓齡較輕30年",
+      "會所設施齊全",
+      "呎價最平入場門檻低",
+      "天水圍站上蓋交通方便"
+    ],
+    "cons": [
+      "遠離市區交通時間長",
+      "天水圍區負面標籤",
+      "周邊就業機會少",
+      "商場規模較細",
+      "冬天風大較凍"
+    ],
+    "user_complaints": [
+      "管理費持續上升",
+      "部分單位望墳場",
+      "區內配套不如市區",
+      "部分期數近輕軌噪音",
+      "轉售盤多競爭大"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
   },
   {
     "id": 100,
@@ -108,18 +241,56 @@
     "developer": "Multiple",
     "school_net": "40",
     "avg_price_per_sqft": 16400,
-    "facilities": ["swimming_pool", "gym", "playground", "garden"],
-    "unit_layouts": ["1房", "2房", "3房"],
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "garden"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
     "phases": 6,
     "rent_per_sqft": 46,
-    "lat": 22.3370,
-    "lng": 114.1470,
+    "lat": 22.337,
+    "lng": 114.147,
     "is_group": true,
-    "member_estates": [5, 6, 7, 8],
-    "pros": ["樓齡輕約20年", "港鐵荔枝角站", "會所設施齊全", "呎價合理租回報高", "長實/新地/嘉里管理質素"],
-    "cons": ["部分屋苑近公路噪音", "屋苑規模較細", "商場規模有限", "部分單位望樓景", "停車位不足"],
-    "user_complaints": ["泓景臺近高速公路噪音", "碧海藍天平台較細", "昇悅居停車場位少", "各屋苑管理費偏高", "部分單位西北向夏天西曬"],
-    "risk_factors": {"maintenance_cost": "low", "noise_level": "medium", "pest_risk": "low", "elevator_reliability": "high", "resale_difficulty": "low"}
+    "member_estates": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "pros": [
+      "樓齡輕約20年",
+      "港鐵荔枝角站",
+      "會所設施齊全",
+      "呎價合理租回報高",
+      "長實/新地/嘉里管理質素"
+    ],
+    "cons": [
+      "部分屋苑近公路噪音",
+      "屋苑規模較細",
+      "商場規模有限",
+      "部分單位望樓景",
+      "停車位不足"
+    ],
+    "user_complaints": [
+      "泓景臺近高速公路噪音",
+      "碧海藍天平台較細",
+      "昇悅居停車場位少",
+      "各屋苑管理費偏高",
+      "部分單位西北向夏天西曬"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "medium",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
   },
   {
     "id": 5,
@@ -134,16 +305,49 @@
     "developer": "Sun Hung Kai Properties",
     "school_net": "40",
     "avg_price_per_sqft": 16300,
-    "facilities": ["swimming_pool", "gym", "playground", "garden"],
-    "unit_layouts": ["1房", "2房", "3房"],
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "garden"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
     "phases": 2,
     "rent_per_sqft": 46,
-    "lat": 22.3370,
-    "lng": 114.1480,
-    "pros": ["新地發展管理質素佳", "樓齡23年設施新淨", "會所泳池齊全", "近荔枝角公園休憩空間", "交通方便近港鐵"],
-    "cons": ["屋苑規模較細", "部分單位望樓景", "停車位不足", "商場規模有限", "部分座數近公路"],
-    "user_complaints": ["管理費偏高", "部分單位西曬", "平台花園較細", "附近餐飲選擇少", "周末車位緊張"],
-    "risk_factors": {"maintenance_cost": "low", "noise_level": "low", "pest_risk": "low", "elevator_reliability": "high", "resale_difficulty": "low"}
+    "lat": 22.337,
+    "lng": 114.148,
+    "pros": [
+      "新地發展管理質素佳",
+      "樓齡23年設施新淨",
+      "會所泳池齊全",
+      "近荔枝角公園休憩空間",
+      "交通方便近港鐵"
+    ],
+    "cons": [
+      "屋苑規模較細",
+      "部分單位望樓景",
+      "停車位不足",
+      "商場規模有限",
+      "部分座數近公路"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位西曬",
+      "平台花園較細",
+      "附近餐飲選擇少",
+      "周末車位緊張"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
   },
   {
     "id": 6,
@@ -158,16 +362,47 @@
     "developer": "Sun Hung Kai Properties",
     "school_net": "40",
     "avg_price_per_sqft": 17430,
-    "facilities": ["swimming_pool", "gym", "garden"],
-    "unit_layouts": ["2房", "3房"],
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房"
+    ],
     "phases": 2,
     "rent_per_sqft": 49,
     "lat": 22.3365,
     "lng": 114.1475,
-    "pros": ["最近港鐵荔枝角站", "新地管理質素高", "呎價最高反映質素", "會所設施新淨", "屋苑保養良好"],
-    "cons": ["呎價最貴入場門檻高", "無網球場設施較少", "部分單位望樓景", "屋苑規模最細", "單位供應少"],
-    "user_complaints": ["呎價偏高性價比低", "管理費最高", "部分單位噪音", "商場規模有限", "停車位不足"],
-    "risk_factors": {"maintenance_cost": "low", "noise_level": "low", "pest_risk": "low", "elevator_reliability": "high", "resale_difficulty": "low"}
+    "pros": [
+      "最近港鐵荔枝角站",
+      "新地管理質素高",
+      "呎價最高反映質素",
+      "會所設施新淨",
+      "屋苑保養良好"
+    ],
+    "cons": [
+      "呎價最貴入場門檻高",
+      "無網球場設施較少",
+      "部分單位望樓景",
+      "屋苑規模最細",
+      "單位供應少"
+    ],
+    "user_complaints": [
+      "呎價偏高性價比低",
+      "管理費最高",
+      "部分單位噪音",
+      "商場規模有限",
+      "停車位不足"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
   },
   {
     "id": 7,
@@ -182,16 +417,48 @@
     "developer": "Cheung Kong Holdings",
     "school_net": "40",
     "avg_price_per_sqft": 14883,
-    "facilities": ["swimming_pool", "gym", "playground", "tennis_court"],
-    "unit_layouts": ["2房", "3房"],
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "tennis_court"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房"
+    ],
     "phases": 3,
     "rent_per_sqft": 42,
     "lat": 22.3375,
-    "lng": 114.1460,
-    "pros": ["長實發展有網球場", "樓齡23年設施齊全", "呎價較平性價比高", "會所設施最多", "近美孚站交通方便"],
-    "cons": ["近高速公路噪音較大", "呎價最低反映位置劣勢", "部分低層受噪音影響", "商場規模有限", "部分單位望公路"],
-    "user_complaints": ["噪音問題最嚴重", "管理費偏高", "部分單位西曬", "平台較細", "附近餐飲選擇少"],
-    "risk_factors": {"maintenance_cost": "low", "noise_level": "high", "pest_risk": "low", "elevator_reliability": "high", "resale_difficulty": "medium"}
+    "lng": 114.146,
+    "pros": [
+      "長實發展有網球場",
+      "樓齡23年設施齊全",
+      "呎價較平性價比高",
+      "會所設施最多",
+      "近美孚站交通方便"
+    ],
+    "cons": [
+      "近高速公路噪音較大",
+      "呎價最低反映位置劣勢",
+      "部分低層受噪音影響",
+      "商場規模有限",
+      "部分單位望公路"
+    ],
+    "user_complaints": [
+      "噪音問題最嚴重",
+      "管理費偏高",
+      "部分單位西曬",
+      "平台較細",
+      "附近餐飲選擇少"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "high",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
   },
   {
     "id": 8,
@@ -206,15 +473,2101 @@
     "developer": "Kerry Properties",
     "school_net": "40",
     "avg_price_per_sqft": 17158,
-    "facilities": ["swimming_pool", "gym", "garden", "sports_centre"],
-    "unit_layouts": ["2房", "3房"],
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "sports_centre"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房"
+    ],
     "phases": 1,
     "rent_per_sqft": 48,
-    "lat": 22.3360,
-    "lng": 114.1450,
-    "pros": ["嘉里發展管理質素佳", "會所設施齊全有運動中心", "樓齡23年新淨", "呎價高反映質素", "近海景環境較好"],
-    "cons": ["屋苑規模最細", "部分單位望樓景", "商場規模有限", "停車位不足", "呎價最高"],
-    "user_complaints": ["管理費偏高", "平台花園較細", "部分單位噪音", "附近餐飲選擇少", "周末車位緊張"],
-    "risk_factors": {"maintenance_cost": "low", "noise_level": "low", "pest_risk": "low", "elevator_reliability": "high", "resale_difficulty": "low"}
+    "lat": 22.336,
+    "lng": 114.145,
+    "pros": [
+      "嘉里發展管理質素佳",
+      "會所設施齊全有運動中心",
+      "樓齡23年新淨",
+      "呎價高反映質素",
+      "近海景環境較好"
+    ],
+    "cons": [
+      "屋苑規模最細",
+      "部分單位望樓景",
+      "商場規模有限",
+      "停車位不足",
+      "呎價最高"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "平台花園較細",
+      "部分單位噪音",
+      "附近餐飲選擇少",
+      "周末車位緊張"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 200,
+    "name": "啟德河東",
+    "name_en": "Kai Tak East",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 3,
+    "total_units": 7159,
+    "building_age_years": 6,
+    "developer": "Multiple",
+    "school_net": "34",
+    "avg_price_per_sqft": 21809,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "garden"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 12,
+    "rent_per_sqft": 54,
+    "lat": 22.331,
+    "lng": 114.198,
+    "is_group": true,
+    "member_estates": [
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      208,
+      209,
+      210
+    ],
+    "pros": [
+      "啟德河以東",
+      "近港鐵啟德站",
+      "啟德1號及多個私人屋苑",
+      "校網34",
+      "居屋及私樓選擇齊"
+    ],
+    "cons": [
+      "部分屋苑仍在發展",
+      "居屋轉售限制",
+      "河東人流較多",
+      "部分單位望樓景",
+      "商場配套仍在增加"
+    ],
+    "user_complaints": [
+      "部分屋苑近工地",
+      "居屋按揭及轉售限制",
+      "管理費偏高",
+      "部分單位西曬",
+      "巴士路線仍在增加"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "medium",
+      "noise_level": "medium",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 201,
+    "name": "OASIS KAI TAK",
+    "name_en": "OASIS KAI TAK",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "Kai Tak",
+    "mtr_walk_minutes": 3,
+    "total_units": 648,
+    "building_age_years": 7,
+    "developer": "Wheelock",
+    "school_net": "34",
+    "avg_price_per_sqft": 21617,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 2,
+    "rent_per_sqft": 55,
+    "lat": 22.331,
+    "lng": 114.186,
+    "pros": [
+      "會浩展管理質素高",
+      "8座4高4低設計通風好",
+      "近港鐵站步行3分鐘",
+      "樓齡7年設施新淨",
+      "單位間隔實用"
+    ],
+    "cons": [
+      "屋苑規模較細",
+      "部分單位望樓景",
+      "商場配套有限",
+      "部分單位西曬",
+      "停車位不足"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位夏天西曬",
+      "平台花園較細",
+      "附近餐飲選擇少",
+      "部分單位噪音"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 202,
+    "name": "啟德1號",
+    "name_en": "One Kai Tak",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "Kai Tak",
+    "mtr_walk_minutes": 3,
+    "total_units": 1202,
+    "building_age_years": 9,
+    "developer": "China Overseas",
+    "school_net": "34",
+    "avg_price_per_sqft": 19457,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "garden"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 2,
+    "rent_per_sqft": 51,
+    "lat": 22.3305,
+    "lng": 114.1845,
+    "pros": [
+      "中海外發展規模大",
+      "8+9座大屋苑配套齊全",
+      "近港鐵站步行3分鐘",
+      "會所設施齊全有泳池花園",
+      "間隔選擇多1-4房"
+    ],
+    "cons": [
+      "部分單位望樓景",
+      "部分座數較近噪音源",
+      "屋苑管理費偏高",
+      "商場規模有限",
+      "部分單位景觀一般"
+    ],
+    "user_complaints": [
+      "管理費持續上升",
+      "部分單位噪音",
+      "平台花園維護一般",
+      "附近配套尚在完善",
+      "部分單位漏水投訴"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 203,
+    "name": "龍譽",
+    "name_en": "Vibe Centro",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "Kai Tak",
+    "mtr_walk_minutes": 3,
+    "total_units": 930,
+    "building_age_years": 8,
+    "developer": "Poly Property",
+    "school_net": "34",
+    "avg_price_per_sqft": 20305,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "garden"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 55,
+    "lat": 22.3312,
+    "lng": 114.1855,
+    "pros": [
+      "保利發展管理質素佳",
+      "6座設計較私隱",
+      "間隔選擇多開放式至4房",
+      "近港鐵站步行3分鐘",
+      "會所設施齊全"
+    ],
+    "cons": [
+      "屋苑規模中等",
+      "部分單位望樓景",
+      "商場配套有限",
+      "部分單位西曬",
+      "停車位不足"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位夏天西曬",
+      "平台花園較細",
+      "附近餐飲選擇少",
+      "部分單位噪音"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 204,
+    "name": "嘉匯",
+    "name_en": "K.Wah City",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "Kai Tak",
+    "mtr_walk_minutes": 4,
+    "total_units": 900,
+    "building_age_years": 8,
+    "developer": "K. Wah International",
+    "school_net": "34",
+    "avg_price_per_sqft": 20738,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "garden"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 51,
+    "lat": 22.3298,
+    "lng": 114.184,
+    "pros": [
+      "嘉華發展管理質素佳",
+      "8座大屋苑配套齊全",
+      "間隔實用1-4房",
+      "會所設施齊全",
+      "近港鐵站步行4分鐘"
+    ],
+    "cons": [
+      "部分單位望樓景",
+      "部分座數較近噪音源",
+      "屋苑管理費偏高",
+      "商場規模有限",
+      "部分單位景觀一般"
+    ],
+    "user_complaints": [
+      "管理費持續上升",
+      "部分單位噪音",
+      "平台花園維護一般",
+      "附近配套尚在完善",
+      "部分單位漏水投訴"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 205,
+    "name": "天寰",
+    "name_en": "Victoria Skye",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "Kai Tak",
+    "mtr_walk_minutes": 3,
+    "total_units": 822,
+    "building_age_years": 8,
+    "developer": "K. Wah (建灝)",
+    "school_net": "34",
+    "avg_price_per_sqft": 19751,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "garden"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 2,
+    "rent_per_sqft": 53,
+    "lat": 22.3308,
+    "lng": 114.1852,
+    "pros": [
+      "建灝發展管理質素佳",
+      "7座分天海匯3+星寰匯4",
+      "間隔選擇多開放式至4房",
+      "近港鐵站步行3分鐘",
+      "會所設施齊全"
+    ],
+    "cons": [
+      "部分單位望樓景",
+      "部分座數較近噪音源",
+      "屋苑管理費偏高",
+      "商場規模有限",
+      "部分單位景觀一般"
+    ],
+    "user_complaints": [
+      "管理費持續上升",
+      "部分單位噪音",
+      "平台花園維護一般",
+      "附近配套尚在完善",
+      "部分單位漏水投訴"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 206,
+    "name": "天璽·天",
+    "name_en": "Cullinan Sky",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "Kai Tak",
+    "mtr_walk_minutes": 2,
+    "total_units": 1490,
+    "building_age_years": 1,
+    "developer": "Sun Hung Kai Properties",
+    "school_net": "34",
+    "avg_price_per_sqft": 32255,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "playground",
+      "garden",
+      "sports_centre"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "4房"
+    ],
+    "phases": 2,
+    "rent_per_sqft": 68,
+    "lat": 22.3315,
+    "lng": 114.1865,
+    "pros": [
+      "新地發展管理質素頂級",
+      "5座大屋苑配套齊全",
+      "最近港鐵站步行2分鐘",
+      "會所設施最齊全有運動中心",
+      "全新樓齡2025年入伙"
+    ],
+    "cons": [
+      "呎價最高入場門檻高",
+      "部分單位望樓景",
+      "屋苑管理費偏高",
+      "部分單位西曬",
+      "周邊配套尚在完善"
+    ],
+    "user_complaints": [
+      "管理費最高",
+      "部分單位夏天西曬",
+      "平台花園維護中",
+      "附近配套尚在增加",
+      "部分單位景觀一般"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 207,
+    "name": "柏蔚森",
+    "name_en": "The Pavilia Forest",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "Kai Tak",
+    "mtr_walk_minutes": 8,
+    "total_units": 1305,
+    "building_age_years": 1,
+    "developer": "New World / Far East",
+    "school_net": "34",
+    "avg_price_per_sqft": 22410,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 3,
+    "rent_per_sqft": 47,
+    "lat": 22.329,
+    "lng": 114.183,
+    "pros": [
+      "新世界/遠東發展管理質素佳",
+      "1305伙大屋苑配套齊全",
+      "全新樓齡2025年入伙",
+      "間隔實用1-3房",
+      "會所設施齊全"
+    ],
+    "cons": [
+      "步行港鐵8分鐘較遠",
+      "部分單位望樓景",
+      "屋苑管理費偏高",
+      "商場配套有限",
+      "部分單位西曬"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位夏天西曬",
+      "平台花園維護中",
+      "附近配套尚在增加",
+      "部分單位噪音"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 300,
+    "name": "九龍站",
+    "name_en": "Kowloon Station",
+    "district": "Tsim Sha Tsui",
+    "region": "Kowloon",
+    "nearest_mtr": "九龍站",
+    "mtr_walk_minutes": 3,
+    "total_units": 2037,
+    "building_age_years": 22,
+    "developer": "Multiple",
+    "school_net": "31",
+    "avg_price_per_sqft": 27765,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 5,
+    "rent_per_sqft": 60,
+    "lat": 22.305,
+    "lng": 114.162,
+    "is_group": true,
+    "member_estates": [
+      301,
+      302
+    ],
+    "pros": [
+      "校網31傳統名校",
+      "維港海景",
+      "港鐵站上蓋交通極方便",
+      "顶级豪宅區",
+      "配套成熟"
+    ],
+    "cons": [
+      "呎價極高入場門檻高",
+      "樓齡偏高",
+      "管理費高昂",
+      "部分單位望樓景"
+    ],
+    "user_complaints": [
+      "管理費高昂",
+      "部分單位西曬",
+      "部分單位噪音"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "high",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 301,
+    "name": "港景峰",
+    "name_en": "The Victoria Towers",
+    "type": "individual",
+    "region": "Kowloon",
+    "nearest_mtr": "九龍站",
+    "mtr_walk_minutes": 3,
+    "building_age_years": 24,
+    "total_units": 987,
+    "description": "九龍站超高層住宅，維港景觀",
+    "address": "尖沙咀廣東道188號",
+    "district": "油尖旺區",
+    "developer": "中信泰富",
+    "school_net": "31",
+    "avg_price_per_sqft": 23530,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 54,
+    "lat": 22.3055,
+    "lng": 114.161,
+    "pros": [
+      "港鐵站上蓋步行3分鐘",
+      "維港海景",
+      "校網31傳統名校",
+      "中信泰富管理"
+    ],
+    "cons": [
+      "2002年入伙樓齡24年",
+      "2房為主較少大單位",
+      "管理費偏高"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位望樓景"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "medium",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 302,
+    "name": "凱旋門",
+    "name_en": "The Arch",
+    "type": "individual",
+    "region": "Kowloon",
+    "nearest_mtr": "九龍站",
+    "mtr_walk_minutes": 3,
+    "building_age_years": 21,
+    "total_units": 1050,
+    "description": "九龍站頂級豪宅，新鴻基發展",
+    "address": "九龍站柯士甸道西1號",
+    "district": "油尖旺區",
+    "developer": "新鴻基",
+    "school_net": "31",
+    "avg_price_per_sqft": 32000,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse",
+      "concierge"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 4,
+    "rent_per_sqft": 65,
+    "lat": 22.3048,
+    "lng": 114.1615,
+    "pros": [
+      "九龍站頂級豪宅",
+      "新鴻基品牌質素",
+      "校網31名校",
+      "維港海景",
+      "會所豪華"
+    ],
+    "cons": [
+      "呎價極高$32,000+",
+      "1房單位面積細",
+      "管理費高昂"
+    ],
+    "user_complaints": [
+      "管理費高昂",
+      "1房入場費高"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "high",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 303,
+    "name": "港灣豪庭",
+    "name_en": "Harbour Place",
+    "type": "individual",
+    "region": "Kowloon",
+    "nearest_mtr": "奧運站",
+    "mtr_walk_minutes": 5,
+    "building_age_years": 23,
+    "total_units": 5800,
+    "description": "大角咀大型屋苑，上車首選",
+    "address": "大角咀福利街8號",
+    "district": "油尖旺區",
+    "developer": "香港小輪",
+    "school_net": "32",
+    "avg_price_per_sqft": 17000,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 2,
+    "rent_per_sqft": 50,
+    "lat": 22.319,
+    "lng": 114.158,
+    "pros": [
+      "上車入場費低$550萬起",
+      "校網32穩定",
+      "交通便利近奧運站",
+      "5800伙大屋苑配套齊"
+    ],
+    "cons": [
+      "2003年入伙樓齡23年",
+      "單位面積偏細",
+      "部分單位望內園"
+    ],
+    "user_complaints": [
+      "單位偏細",
+      "部分樓棟比較舊"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "medium",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 400,
+    "name": "奧運站",
+    "name_en": "Olympic Station",
+    "district": "Tai Kok Tsui",
+    "region": "Kowloon",
+    "nearest_mtr": "奧運站",
+    "mtr_walk_minutes": 3,
+    "total_units": 11600,
+    "building_age_years": 18,
+    "developer": "Multiple",
+    "school_net": "32",
+    "avg_price_per_sqft": 21150,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse",
+      "shopping_centre"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 10,
+    "rent_per_sqft": 55,
+    "lat": 22.313,
+    "lng": 114.161,
+    "is_group": true,
+    "member_estates": [
+      401,
+      402,
+      403,
+      303
+    ],
+    "pros": [
+      "奧運站上蓋交通極方便",
+      "大型商場奧海城",
+      "校網32穩定",
+      "維港海景",
+      "多個大型屋苑選擇多"
+    ],
+    "cons": [
+      "部分屋苑呎價偏高",
+      "樓齡偏高",
+      "管理費較高",
+      "部分單位望樓景"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位西曬",
+      "部分單位噪音"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "medium",
+      "noise_level": "medium",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 401,
+    "name": "柏景灣",
+    "name_en": "Park Avenue",
+    "type": "individual",
+    "region": "Kowloon",
+    "nearest_mtr": "奧運站",
+    "mtr_walk_minutes": 1,
+    "building_age_years": 19,
+    "total_units": 2800,
+    "description": "奧運站上蓋大型屋苑，信和發展",
+    "address": "大角咀海泓道1號",
+    "district": "油尖旺區",
+    "developer": "信和置業",
+    "school_net": "32",
+    "avg_price_per_sqft": 21800,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 4,
+    "rent_per_sqft": 58,
+    "lat": 22.3132,
+    "lng": 114.1608,
+    "pros": [
+      "奧運站上蓋步行1分鐘",
+      "信和管理質素佳",
+      "校網32",
+      "大型屋苑配套齊"
+    ],
+    "cons": [
+      "2006年入伙樓齡20年",
+      "部分單位望樓景",
+      "管理費偏高"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位西曬"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "medium",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 402,
+    "name": "維港灣",
+    "name_en": "Victoria Harbour",
+    "type": "individual",
+    "region": "Kowloon",
+    "nearest_mtr": "奧運站",
+    "mtr_walk_minutes": 2,
+    "building_age_years": 19,
+    "total_units": 2400,
+    "description": "奧運站海景豪宅，信和發展",
+    "address": "大角咀海泓道7號",
+    "district": "油尖旺區",
+    "developer": "信和置業",
+    "school_net": "32",
+    "avg_price_per_sqft": 23000,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 3,
+    "rent_per_sqft": 55,
+    "lat": 22.3128,
+    "lng": 114.1615,
+    "pros": [
+      "維港海景",
+      "奧運站步行2分鐘",
+      "信和品牌",
+      "校網32"
+    ],
+    "cons": [
+      "2006年入伙",
+      "大單位為主入場費高",
+      "管理費偏高"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位海風大"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "medium",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 403,
+    "name": "帝峰皇殿",
+    "name_en": "The Waterloo",
+    "type": "individual",
+    "region": "Kowloon",
+    "nearest_mtr": "奧運站",
+    "mtr_walk_minutes": 2,
+    "building_age_years": 15,
+    "total_units": 600,
+    "description": "奧運站精品豪宅，信和發展",
+    "address": "大角咀魏街",
+    "district": "油尖旺區",
+    "developer": "信和置業",
+    "school_net": "32",
+    "avg_price_per_sqft": 22700,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 52,
+    "lat": 22.3125,
+    "lng": 114.162,
+    "pros": [
+      "2011年入伙較新",
+      "奧運站步行2分鐘",
+      "校網32",
+      "單位質素高"
+    ],
+    "cons": [
+      "屋苑規模較細",
+      "入場費偏高",
+      "部分單位望樓景"
+    ],
+    "user_complaints": [
+      "屋苑細配套有限"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "low"
+    }
+  },
+  {
+    "id": 208,
+    "name": "煥然壹居",
+    "name_en": "De Novo",
+    "type": "individual",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 4,
+    "total_units": 484,
+    "building_age_years": 11,
+    "developer": "市區重建局",
+    "school_net": "34",
+    "avg_price_per_sqft": 16626,
+    "facilities": [
+      "clubhouse",
+      "garden",
+      "playground"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 48,
+    "lat": 22.331205,
+    "lng": 114.202194,
+    "description": "市區重建局首個資助出售房屋項目，部分單位作私樓發售",
+    "address": "沐翠街3號",
+    "pros": [
+      "市區重建局發展",
+      "近港鐵啟德站",
+      "校網34",
+      "單位間隔實用"
+    ],
+    "cons": [
+      "部分單位轉售受限",
+      "屋苑規模較細",
+      "周邊配套仍在增加"
+    ],
+    "user_complaints": [
+      "資助房屋轉售限制",
+      "部分單位望樓景",
+      "管理費偏高"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "medium",
+      "noise_level": "medium",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "high"
+    }
+  },
+  {
+    "id": 209,
+    "name": "啟朗苑",
+    "name_en": "Kai Long Court",
+    "type": "individual",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 5,
+    "total_units": 683,
+    "building_age_years": 7,
+    "developer": "香港房屋委員會",
+    "school_net": "34",
+    "avg_price_per_sqft": 12951,
+    "facilities": [
+      "garden",
+      "playground"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 38,
+    "lat": 22.330475,
+    "lng": 114.201096,
+    "description": "啟德居屋屋苑，近港鐵啟德站",
+    "address": "沐安街18號",
+    "pros": [
+      "居屋價格較相宜",
+      "近港鐵啟德站",
+      "校網34",
+      "社區配套逐步成熟"
+    ],
+    "cons": [
+      "居屋轉售及按揭限制",
+      "單位選擇較少",
+      "部分座向望樓景"
+    ],
+    "user_complaints": [
+      "居屋轉售限制",
+      "裝修及管理費支出",
+      "周邊仍在發展"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "medium",
+      "noise_level": "medium",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "high"
+    }
+  },
+  {
+    "id": 210,
+    "name": "啟盈苑",
+    "name_en": "Kai Ying Court",
+    "type": "individual",
+    "district": "啟德河東",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 8,
+    "total_units": 0,
+    "building_age_years": 0,
+    "developer": "香港房屋委員會",
+    "school_net": "34",
+    "avg_price_per_sqft": 0,
+    "facilities": [
+      "garden",
+      "playground"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 38,
+    "lat": 22.3255245,
+    "lng": 114.1923737,
+    "description": "啟德新居屋屋苑，暫未見二手成交",
+    "address": "沐和街6號",
+    "pros": [
+      "新居屋",
+      "校網34",
+      "近啟德發展區"
+    ],
+    "cons": [
+      "暫無二手成交參考",
+      "居屋轉售限制",
+      "周邊配套仍在發展"
+    ],
+    "user_complaints": [
+      "入伙初期配套不足",
+      "居屋轉售限制",
+      "交通仍需接駁"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "medium",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "high"
+    }
+  },
+  {
+    "id": 211,
+    "name": "The Henley",
+    "name_en": "The Henley",
+    "type": "individual",
+    "district": "啟德河西",
+    "region": "Kowloon",
+    "nearest_mtr": "宋皇臺站",
+    "mtr_walk_minutes": 5,
+    "total_units": 1184,
+    "building_age_years": 4,
+    "developer": "恒基",
+    "school_net": "34",
+    "avg_price_per_sqft": 25602,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 3,
+    "rent_per_sqft": 58,
+    "lat": 22.325768,
+    "lng": 114.198723,
+    "description": "The Henley I/II/III 合併，恒基啟德河西住宅項目",
+    "address": "沐泰街7號",
+    "pros": [
+      "恒基發展",
+      "近宋皇臺站",
+      "會所設施齊全",
+      "校網34"
+    ],
+    "cons": [
+      "呎價偏高",
+      "部分單位望樓景",
+      "周邊配套仍在增加"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位西曬",
+      "附近餐飲選擇有限"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 212,
+    "name": "Henley Park",
+    "name_en": "Henley Park",
+    "type": "individual",
+    "district": "啟德河西",
+    "region": "Kowloon",
+    "nearest_mtr": "宋皇臺站",
+    "mtr_walk_minutes": 5,
+    "total_units": 740,
+    "building_age_years": 2,
+    "developer": "恒基",
+    "school_net": "34",
+    "avg_price_per_sqft": 24235,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 55,
+    "lat": 22.3262638,
+    "lng": 114.1990652,
+    "description": "恒基啟德河西住宅項目，近The Henley",
+    "address": "沐泰街8號",
+    "pros": [
+      "恒基發展",
+      "樓齡新",
+      "近宋皇臺站",
+      "會所設施齊全"
+    ],
+    "cons": [
+      "屋苑規模較細",
+      "呎價偏高",
+      "部分單位望樓景"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "周邊配套未完全成熟",
+      "部分單位西曬"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 213,
+    "name": "MONACO",
+    "name_en": "MONACO",
+    "type": "individual",
+    "district": "啟德河西",
+    "region": "Kowloon",
+    "nearest_mtr": "宋皇臺站",
+    "mtr_walk_minutes": 6,
+    "total_units": 2881,
+    "building_age_years": 3,
+    "developer": "會德豐",
+    "school_net": "34",
+    "avg_price_per_sqft": 24902,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 3,
+    "rent_per_sqft": 56,
+    "lat": 22.3270846,
+    "lng": 114.2000258,
+    "description": "MONACO / MONACO ONE / Grand MONACO 合併，會德豐啟德河西項目",
+    "address": "沐泰街12號",
+    "pros": [
+      "會德豐發展",
+      "大型屋苑會所齊全",
+      "近宋皇臺站",
+      "校網34"
+    ],
+    "cons": [
+      "期數多成交呎價差異大",
+      "部分單位望樓景",
+      "周邊配套仍在增加"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分期數近工地",
+      "商場選擇有限"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 214,
+    "name": "嘉峯匯",
+    "name_en": "K. Summit",
+    "type": "individual",
+    "district": "啟德河西",
+    "region": "Kowloon",
+    "nearest_mtr": "宋皇臺站",
+    "mtr_walk_minutes": 5,
+    "total_units": 1006,
+    "building_age_years": 5,
+    "developer": "嘉華",
+    "school_net": "34",
+    "avg_price_per_sqft": 20045,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 52,
+    "lat": 22.3268,
+    "lng": 114.198703,
+    "description": "嘉華啟德河西住宅項目",
+    "address": "沐泰街9號",
+    "pros": [
+      "嘉華發展",
+      "近宋皇臺站",
+      "會所設施齊全",
+      "校網34"
+    ],
+    "cons": [
+      "呎價偏高",
+      "部分單位望樓景",
+      "周邊配套仍在增加"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位西曬",
+      "附近餐飲選擇有限"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 215,
+    "name": "尚·珒溋",
+    "name_en": "Upper Riverbank",
+    "type": "individual",
+    "district": "啟德河西",
+    "region": "Kowloon",
+    "nearest_mtr": "宋皇臺站",
+    "mtr_walk_minutes": 5,
+    "total_units": 667,
+    "building_age_years": 5,
+    "developer": "嘉華",
+    "school_net": "34",
+    "avg_price_per_sqft": 26268,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 56,
+    "lat": 22.328653,
+    "lng": 114.198235,
+    "description": "嘉華啟德河西住宅項目",
+    "address": "沐泰街11號",
+    "pros": [
+      "嘉華發展",
+      "近宋皇臺站",
+      "會所設施齊全",
+      "校網34"
+    ],
+    "cons": [
+      "呎價偏高",
+      "屋苑規模較細",
+      "部分單位望樓景"
+    ],
+    "user_complaints": [
+      "管理費偏高",
+      "部分單位西曬",
+      "周邊配套仍在增加"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 216,
+    "name": "啟陽苑",
+    "name_en": "Kai Yeung Court",
+    "type": "individual",
+    "district": "啟德河西",
+    "region": "Kowloon",
+    "nearest_mtr": "宋皇臺站",
+    "mtr_walk_minutes": 8,
+    "total_units": 0,
+    "building_age_years": 0,
+    "developer": "香港房屋委員會",
+    "school_net": "34",
+    "avg_price_per_sqft": 0,
+    "facilities": [
+      "garden",
+      "playground"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 38,
+    "lat": 22.326,
+    "lng": 114.193,
+    "description": "啟德河西居屋屋苑，暫無公開成交資料",
+    "address": "啟德河西",
+    "pros": [
+      "新居屋",
+      "校網34",
+      "近宋皇臺站"
+    ],
+    "cons": [
+      "暫無成交及樓盤資料",
+      "居屋轉售限制",
+      "周邊配套仍在發展"
+    ],
+    "user_complaints": [
+      "資料未齊",
+      "居屋轉售限制",
+      "交通仍需接駁"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "medium",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "high"
+    }
+  },
+  {
+    "id": 217,
+    "name": "維港1號",
+    "name_en": "One Victoria",
+    "type": "individual",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 15,
+    "total_units": 1059,
+    "building_age_years": 3,
+    "developer": "中國海外",
+    "school_net": "34",
+    "avg_price_per_sqft": 21369,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 50,
+    "lat": 22.312347,
+    "lng": 114.2071623,
+    "description": "啟德跑道區海景住宅，中國海外發展",
+    "address": "承豐道21號",
+    "pros": [
+      "跑道區海景",
+      "中國海外發展",
+      "樓齡新",
+      "校網34"
+    ],
+    "cons": [
+      "步行港鐵較遠",
+      "周邊配套仍在發展",
+      "部分單位望樓景"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "周邊配套未成熟",
+      "管理費偏高"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 218,
+    "name": "Miami Quay I",
+    "name_en": "Miami Quay I",
+    "type": "individual",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 15,
+    "total_units": 648,
+    "building_age_years": 3,
+    "developer": "會德豐",
+    "school_net": "34",
+    "avg_price_per_sqft": 23762,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 54,
+    "lat": 22.3129249,
+    "lng": 114.2067508,
+    "description": "啟德跑道區 Miami Quay I，會德豐發展",
+    "address": "承豐道23號",
+    "pros": [
+      "跑道區海景",
+      "會德豐發展",
+      "樓齡新",
+      "校網34"
+    ],
+    "cons": [
+      "步行港鐵較遠",
+      "周邊配套仍在發展",
+      "呎價偏高"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "周邊配套未成熟",
+      "管理費偏高"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 219,
+    "name": "啟德海灣",
+    "name_en": "KT Marina",
+    "type": "individual",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 15,
+    "total_units": 2138,
+    "building_age_years": 1,
+    "developer": "嘉華",
+    "school_net": "34",
+    "avg_price_per_sqft": 19909,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 2,
+    "rent_per_sqft": 50,
+    "lat": 22.312925,
+    "lng": 114.206749,
+    "description": "啟德海灣第1及第2期合併，嘉華發展",
+    "address": "承豐道15號",
+    "pros": [
+      "大型跑道區屋苑",
+      "嘉華發展",
+      "會所設施齊全",
+      "校網34"
+    ],
+    "cons": [
+      "步行港鐵較遠",
+      "周邊配套仍在發展",
+      "供應量較大"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "周邊配套未成熟",
+      "管理費偏高"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 220,
+    "name": "澐璟",
+    "name_en": "Pano Harbour",
+    "type": "individual",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 16,
+    "total_units": 582,
+    "building_age_years": 2,
+    "developer": "保利",
+    "school_net": "34",
+    "avg_price_per_sqft": 30949,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 58,
+    "lat": 22.312967,
+    "lng": 114.205889,
+    "description": "啟德跑道區海景豪宅，保利發展",
+    "address": "承富里2號",
+    "pros": [
+      "跑道區海景",
+      "保利發展",
+      "樓齡新",
+      "校網34"
+    ],
+    "cons": [
+      "步行港鐵較遠",
+      "呎價偏高",
+      "周邊配套仍在發展"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "周邊配套未成熟",
+      "管理費偏高"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 221,
+    "name": "天瀧",
+    "name_en": "The Knightsbridge",
+    "type": "individual",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 16,
+    "total_units": 566,
+    "building_age_years": 2,
+    "developer": "恒基 / 新世界 / 會德豐 / 中國海外 / 華懋 / 帝國",
+    "school_net": "34",
+    "avg_price_per_sqft": 36113,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 65,
+    "lat": 22.3129249,
+    "lng": 114.2067508,
+    "description": "啟德跑道區豪宅，六大發展商合作",
+    "address": "承豐道22號",
+    "pros": [
+      "跑道區海景",
+      "六大發展商合作",
+      "樓齡新",
+      "校網34"
+    ],
+    "cons": [
+      "入場費高",
+      "步行港鐵較遠",
+      "周邊配套仍在發展"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "管理費高",
+      "周邊配套未成熟"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "high"
+    }
+  },
+  {
+    "id": 222,
+    "name": "天璽·海",
+    "name_en": "Cullinan Harbour",
+    "type": "individual",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 16,
+    "total_units": 439,
+    "building_age_years": 1,
+    "developer": "新鴻基",
+    "school_net": "34",
+    "avg_price_per_sqft": 43955,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 3,
+    "rent_per_sqft": 70,
+    "lat": 22.3129249,
+    "lng": 114.2067508,
+    "description": "天璽·海各期合併，新鴻基跑道區豪宅",
+    "address": "承豐道26號",
+    "pros": [
+      "跑道區海景",
+      "新鴻基發展",
+      "樓齡新",
+      "校網34"
+    ],
+    "cons": [
+      "入場費高",
+      "步行港鐵較遠",
+      "供應量較少"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "管理費高",
+      "周邊配套未成熟"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "high"
+    }
+  },
+  {
+    "id": 223,
+    "name": "Double Coast",
+    "name_en": "Double Coast",
+    "type": "individual",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 16,
+    "total_units": 886,
+    "building_age_years": 1,
+    "developer": "新世界",
+    "school_net": "34",
+    "avg_price_per_sqft": 18986,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 3,
+    "rent_per_sqft": 50,
+    "lat": 22.31468,
+    "lng": 114.205566,
+    "description": "Double Coast 各期合併，新世界跑道區項目",
+    "address": "承豐道19號",
+    "pros": [
+      "跑道區海景",
+      "新世界發展",
+      "樓齡新",
+      "校網34"
+    ],
+    "cons": [
+      "步行港鐵較遠",
+      "周邊配套仍在發展",
+      "部分單位望樓景"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "周邊配套未成熟",
+      "管理費偏高"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 224,
+    "name": "維港·雙鑽",
+    "name_en": "Twin Victoria",
+    "type": "individual",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 15,
+    "total_units": 702,
+    "building_age_years": 1,
+    "developer": "中國海外",
+    "school_net": "34",
+    "avg_price_per_sqft": 19864,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 1,
+    "rent_per_sqft": 52,
+    "lat": 22.3246084,
+    "lng": 114.1990482,
+    "description": "啟德跑道區住宅，中國海外發展",
+    "address": "啟德跑道",
+    "pros": [
+      "跑道區新盤",
+      "中國海外發展",
+      "樓齡新",
+      "校網34"
+    ],
+    "cons": [
+      "步行港鐵較遠",
+      "周邊配套仍在發展",
+      "部分單位望樓景"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "周邊配套未成熟",
+      "管理費偏高"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 225,
+    "name": "維港·灣畔",
+    "name_en": "Victoria Voyage",
+    "type": "individual",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 16,
+    "total_units": 1655,
+    "building_age_years": 1,
+    "developer": "中國海外",
+    "school_net": "34",
+    "avg_price_per_sqft": 29919,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房"
+    ],
+    "phases": 4,
+    "rent_per_sqft": 54,
+    "lat": 22.314802,
+    "lng": 114.203979,
+    "description": "維港·灣畔各期合併，中國海外跑道區項目",
+    "address": "承豐道18號",
+    "pros": [
+      "跑道區海景",
+      "中國海外發展",
+      "大型屋苑",
+      "校網34"
+    ],
+    "cons": [
+      "步行港鐵較遠",
+      "周邊配套仍在發展",
+      "供應量較大"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "周邊配套未成熟",
+      "管理費偏高"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 230,
+    "name": "啟德河西",
+    "name_en": "Kai Tak West",
+    "type": "group",
+    "district": "啟德河西",
+    "region": "Kowloon",
+    "nearest_mtr": "宋皇臺站",
+    "mtr_walk_minutes": 5,
+    "total_units": 6478,
+    "building_age_years": 3,
+    "developer": "Multiple",
+    "school_net": "34",
+    "avg_price_per_sqft": 24340,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "開放式",
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 12,
+    "rent_per_sqft": 56,
+    "lat": 22.3265,
+    "lng": 114.199,
+    "description": "啟德河以西，近宋皇臺站及啟德城中心",
+    "is_group": true,
+    "member_estates": [
+      211,
+      212,
+      213,
+      214,
+      215,
+      216
+    ],
+    "pros": [
+      "啟德河以西",
+      "近宋皇臺站",
+      "私人屋苑為主",
+      "校網34",
+      "近啟德城中心"
+    ],
+    "cons": [
+      "部分屋苑呎價偏高",
+      "居屋轉售限制",
+      "周邊配套仍在增加",
+      "部分單位望樓景",
+      "河畔人流較多"
+    ],
+    "user_complaints": [
+      "部分屋苑近工地",
+      "管理費偏高",
+      "居屋按揭及轉售限制",
+      "部分單位西曬",
+      "交通接駁需時"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
+  },
+  {
+    "id": 231,
+    "name": "啟德跑道區",
+    "name_en": "Kai Tak Runway",
+    "type": "group",
+    "district": "啟德跑道區",
+    "region": "Kowloon",
+    "nearest_mtr": "啟德站",
+    "mtr_walk_minutes": 15,
+    "total_units": 9980,
+    "building_age_years": 2,
+    "developer": "Multiple",
+    "school_net": "34",
+    "avg_price_per_sqft": 24837,
+    "facilities": [
+      "swimming_pool",
+      "gym",
+      "garden",
+      "clubhouse"
+    ],
+    "unit_layouts": [
+      "1房",
+      "2房",
+      "3房",
+      "4房"
+    ],
+    "phases": 20,
+    "rent_per_sqft": 55,
+    "lat": 22.3135,
+    "lng": 114.205,
+    "description": "Park Peninsula 三面環海地段，啟德跑道區",
+    "is_group": true,
+    "member_estates": [
+      207,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225
+    ],
+    "pros": [
+      "三面環海",
+      "跑道區海景",
+      "全新樓齡",
+      "大型屋苑選擇多",
+      "校網34"
+    ],
+    "cons": [
+      "步行港鐵較遠",
+      "周邊配套仍在發展",
+      "供應量較大",
+      "部分單位望樓景",
+      "管理費偏高"
+    ],
+    "user_complaints": [
+      "交通接駁需時",
+      "周邊配套未成熟",
+      "管理費偏高",
+      "部分單位西曬",
+      "商場餐飲選擇有限"
+    ],
+    "risk_factors": {
+      "maintenance_cost": "low",
+      "noise_level": "low",
+      "pest_risk": "low",
+      "elevator_reliability": "high",
+      "resale_difficulty": "medium"
+    }
   }
 ]

@@ -6,19 +6,32 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:layout": "npx --yes tsx --test src/engine/layout-assembler.test.ts",
+    "test:confidence": "npx --yes tsx --test src/engine/confidence.test.ts",
+    "test:weld": "npx --yes tsx --test src/engine/weld-walls.test.ts",
+    "test:navmesh": "npx --yes tsx --test src/engine/navmesh.test.ts",
+    "test:schema": "npx --yes tsx --test src/engine/schema.test.ts",
+    "test:all": "npx --yes tsx --test src/engine/*.test.ts"
   },
   "dependencies": {
+    "@react-three/drei": "10.7.8",
+    "@react-three/fiber": "9.7.0",
+    "lightningcss": "^1.33.0",
     "next": "16.3.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "recharts": "^2.15.0"
+    "recharts": "^2.15.0",
+    "three": "0.172.0",
+    "zod": "^4.5.4",
+    "zustand": "5.0.15"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.172.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.3",
     "tailwindcss": "^4",

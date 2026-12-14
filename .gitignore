@@ -6,3 +6,21 @@ frontend/node_modules/
 frontend/.next/
 *.log
 .DS_Store
+
+# Virtual environments — strictly separated
+# .venv      = Windows venv (created by start.bat / uv sync on Windows)
+# .venv-linux = Linux venv (for AI agent testing, recreated on Linux)
+.venv/
+.venv-linux/
+
+# Large artifacts / third-party / model weights
+weights/
+tools/
+frontend/node_modules_old/
+data/floor_plans/
+data/.last_scrape
+
+# Secrets
+scripts/telegram_config.json
+set_keys.bat
+set_keys.ps1
